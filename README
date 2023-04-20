@@ -1,0 +1,5 @@
+# A pasta domain será utilizada no diretório principal do Azure functions.
+# Todos os testes devem ser criados na pasta test.
+# Todos os módulos de regras de negócio devem ser criados dentro da pasta "domain"
+# Todos os testes criados devem iniciar com o nome test_ seguido do nome do módulo ou classe que esta sendo testado.
+# Para rodar os testes, executar no terminal o comando "python -m unittest -v" de dentro do diretório raiz "AUTLOG_ERP_TI".
