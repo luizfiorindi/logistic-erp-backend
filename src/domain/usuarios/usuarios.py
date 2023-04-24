@@ -50,7 +50,7 @@ class Usuario:
     
     @altera_senha.setter
     def altera_senha(self, valor: bool):
-        self.altera_senha = valor
+        self._altera_senha = valor
     
     @property
     def ponto_padrao(self):
