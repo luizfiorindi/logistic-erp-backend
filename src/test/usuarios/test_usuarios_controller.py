@@ -1,0 +1,59 @@
+from src.domain.usuarios.usuarios import Usuario
+from src.domain.usuarios.usuarios_controller import UsuarioController
+from src.domain.usuarios.usuario_dto_memory import UsuarioDTOMemory
+
+lista_usuario: list = []
+usuario_dto_memory = UsuarioDTOMemory(lista_usuario)
+usuario_teste = Usuario("usuario.teste","Usuario Teste","usuario.teste@teste.com.br","12345")
+usuario_teste2 = Usuario("usuario.teste2","Usuario Teste2","usuario.teste2@teste.com.br","123456")
+usuario_teste3 = Usuario("usuario.teste3","Usuario Teste3","usuario.teste2@teste.com.br","123456")
+usuario_controller = UsuarioController(usuario_dto_memory)
+
+def test_deve_salvar_um_usuario():
+    assert usuario_controller.salvar(usuario_teste)
+
+def test_deve_validar_os_dados_de_um_usuario():
+    assert usuario_controller.validar_dados(usuario_teste) == True
+
+def test_nao_deve_criar_usuario_com_mesmo_id():
+    assert usuario_controller.salvar(usuario_teste) == "Usuário já existe"
+
+def test_deve_salvar_um_novo_usuario():
+    assert usuario_controller.salvar(usuario_teste2) == True
+
+def test_deve_consultar_um_usuario():
+    usuario = usuario_controller.consultar(usuario_teste.id)
+    assert usuario.id == usuario_teste.id
+    assert usuario.nome == usuario_teste.nome
+    assert usuario.email == usuario_teste.email
+    assert usuario.ativo == usuario_teste.ativo
+    assert usuario.ponto_padrao == usuario_teste.ponto_padrao
+    assert usuario.altera_senha == usuario_teste.altera_senha
+
+def test_nao_deve_consultar_usuario_inexistente():
+    usuario = usuario_controller.consultar(usuario_teste3)
+    assert usuario is None
+
+def test_deve_excluir_um_usuario():
+    assert usuario_controller.excluir(usuario_teste2.id) == True
+    assert usuario_controller.consultar(usuario_teste2.id) is None
+
+def test_nao_deve_excluir_um_usuario_inexistente():
+    assert usuario_controller.excluir(usuario_teste2.id) == "Usuário não pode ser excluido ou inexistente"
+    
+def test_deve_alterar_os_dados_de_um_usuario():
+    usuario_teste.nome = "Usuario Teste1"
+    usuario_teste.email = "usuario.teste1@teste.com.br"
+    usuario_teste.altera_senha = False
+    usuario_teste.ativo = False
+    usuario_teste.ponto_padrao = 50
+    assert usuario_controller.alterar(usuario_teste) == True
+    usuario_alterado = usuario_controller.consultar(usuario_teste.id)
+    assert usuario_teste.id == usuario_alterado.id
+    assert usuario_teste.nome == usuario_alterado.nome
+    assert usuario_teste.email == usuario_alterado.email
+    assert usuario_teste.altera_senha == usuario_alterado.altera_senha
+    assert usuario_teste.ativo == usuario_alterado.ativo
+    assert usuario_teste.ponto_padrao == usuario_alterado.ponto_padrao
+    
+    
