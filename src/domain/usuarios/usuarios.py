@@ -1,3 +1,6 @@
+from datetime import datetime
+
+
 class Usuario:
     def __init__(self, 
                  id: str, 
@@ -6,7 +9,10 @@ class Usuario:
                  senha: str  = '',
                  altera_senha: bool = True,
                  ponto_padrao: int | None = None,
-                 ativo: bool = True
+                 ativo: bool = True,
+                 separador: bool = False,
+                 conferente: bool = False,
+                 data_altera_senha:datetime | None = None
                  ) -> None:
         self._id = id
         self._nome = nome
@@ -15,6 +21,9 @@ class Usuario:
         self._altera_senha = altera_senha
         self._ponto_padrao = ponto_padrao
         self._ativo = ativo
+        self._separador = separador
+        self._conferente = conferente
+        self._data_altera_senha = data_altera_senha
 
     @property
     def id(self):
@@ -68,3 +77,26 @@ class Usuario:
     def ativo(self, valor: bool):
         self._ativo = valor
     
+    @property
+    def separador(self):
+        return self._separador
+    
+    @separador.setter
+    def separador(self, valor: bool):
+        self._separador = valor
+
+    @property
+    def conferente(self):
+        return self._conferente
+    
+    @conferente.setter
+    def conferente(self, valor: bool):
+        self._conferente = valor
+
+    @property
+    def data_altera_senha(self):
+        return self._data_altera_senha
+    
+    @data_altera_senha.setter
+    def data_altera_senha(self, valor: datetime):
+        self._data_altera_senha = valor

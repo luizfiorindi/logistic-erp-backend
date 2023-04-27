@@ -19,9 +19,6 @@ class UsuarioController:
             return "ID do usuário inválido"
         if usuario.nome == "":
             return "NOME do usuário inválido"
-        if usuario.senha != "":
-            # validar complexidade da senha
-            pass
         return True
     
     def consultar(self, id_usuario: str) -> Usuario | None:
