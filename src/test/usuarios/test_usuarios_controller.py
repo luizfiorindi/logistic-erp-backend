@@ -3,25 +3,37 @@ from src.domain.usuarios.usuarios_controller import UsuarioController
 from src.domain.usuarios.usuario_dto_memory import UsuarioDTOMemory
 
 lista_usuario: list = []
-usuario_dto_memory = UsuarioDTOMemory(lista_usuario)
 usuario_teste = Usuario("usuario.teste","Usuario Teste","usuario.teste@teste.com.br","12345")
 usuario_teste2 = Usuario("usuario.teste2","Usuario Teste2","usuario.teste2@teste.com.br","123456")
 usuario_teste3 = Usuario("usuario.teste3","Usuario Teste3","usuario.teste2@teste.com.br","123456")
-usuario_controller = UsuarioController(usuario_dto_memory)
+
 
 def test_deve_salvar_um_usuario():
+    usuario_dto_memory = UsuarioDTOMemory(lista_usuario)
+    usuario_controller = UsuarioController(usuario_dto_memory)
     assert usuario_controller.salvar(usuario_teste)
 
 def test_deve_validar_os_dados_de_um_usuario():
+    usuario_dto_memory = UsuarioDTOMemory(lista_usuario)
+    usuario_controller = UsuarioController(usuario_dto_memory)
     assert usuario_controller.validar_dados(usuario_teste) == True
 
 def test_nao_deve_criar_usuario_com_mesmo_id():
+    usuario_dto_memory = UsuarioDTOMemory(lista_usuario)
+    usuario_controller = UsuarioController(usuario_dto_memory)
+    usuario_controller.salvar(usuario_teste)
     assert usuario_controller.salvar(usuario_teste) == "Usuário já existe"
 
 def test_deve_salvar_um_novo_usuario():
+    usuario_dto_memory = UsuarioDTOMemory(lista_usuario)
+    usuario_controller = UsuarioController(usuario_dto_memory)
+    usuario_controller.salvar(usuario_teste)
     assert usuario_controller.salvar(usuario_teste2) == True
 
 def test_deve_consultar_um_usuario():
+    usuario_dto_memory = UsuarioDTOMemory(lista_usuario)
+    usuario_controller = UsuarioController(usuario_dto_memory)
+    usuario_controller.salvar(usuario_teste)
     usuario = usuario_controller.consultar(usuario_teste.id)
     assert usuario.id == usuario_teste.id
     assert usuario.nome == usuario_teste.nome
@@ -34,17 +46,31 @@ def test_deve_consultar_um_usuario():
     assert usuario.data_altera_senha == None
 
 def test_nao_deve_consultar_usuario_inexistente():
+    usuario_dto_memory = UsuarioDTOMemory(lista_usuario)
+    usuario_controller = UsuarioController(usuario_dto_memory)
+    usuario_controller.salvar(usuario_teste)
+    usuario_controller.salvar(usuario_teste2)
     usuario = usuario_controller.consultar(usuario_teste3)
     assert usuario is None
 
 def test_deve_excluir_um_usuario():
+    usuario_dto_memory = UsuarioDTOMemory(lista_usuario)
+    usuario_controller = UsuarioController(usuario_dto_memory)
+    usuario_controller.salvar(usuario_teste)
+    usuario_controller.salvar(usuario_teste2)
     assert usuario_controller.excluir(usuario_teste2.id) == True
     assert usuario_controller.consultar(usuario_teste2.id) is None
 
 def test_nao_deve_excluir_um_usuario_inexistente():
+    usuario_dto_memory = UsuarioDTOMemory(lista_usuario)
+    usuario_controller = UsuarioController(usuario_dto_memory)
+    usuario_controller.salvar(usuario_teste)
     assert usuario_controller.excluir(usuario_teste2.id) == "Usuário não pode ser excluido ou inexistente"
     
 def test_deve_alterar_os_dados_de_um_usuario():
+    usuario_dto_memory = UsuarioDTOMemory(lista_usuario)
+    usuario_controller = UsuarioController(usuario_dto_memory)
+    usuario_controller.salvar(usuario_teste)
     usuario_teste.nome = "Usuario Teste1"
     usuario_teste.email = "usuario.teste1@teste.com.br"
     usuario_teste.altera_senha = False
