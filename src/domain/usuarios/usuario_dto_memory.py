@@ -23,7 +23,10 @@ class UsuarioDTOMemory(UsuarioDTO):
             "senha": usuario.senha,
             "altera_senha": usuario.altera_senha,
             "ponto_padrao": usuario.ponto_padrao,
-            "ativo": usuario.ativo
+            "ativo": usuario.ativo,
+            "separador": usuario.separador,
+            "conferente": usuario.conferente,
+            "data_altera_senha": usuario.data_altera_senha
 
         })
         return True
@@ -45,7 +48,10 @@ class UsuarioDTOMemory(UsuarioDTO):
                 "senha": usuario.senha,
                 "altera_senha": usuario.altera_senha,
                 "ponto_padrao": usuario.ponto_padrao,
-                "ativo": usuario.ativo
+                "ativo": usuario.ativo,
+                "separador": usuario.separador,
+                "conferente": usuario.conferente,
+                "data_altera_senha": usuario.data_altera_senha
             })
             self.lista_usuarios.append(us)
             return True

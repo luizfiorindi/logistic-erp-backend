@@ -29,6 +29,9 @@ def test_deve_consultar_um_usuario():
     assert usuario.ativo == usuario_teste.ativo
     assert usuario.ponto_padrao == usuario_teste.ponto_padrao
     assert usuario.altera_senha == usuario_teste.altera_senha
+    assert usuario.separador == False
+    assert usuario.conferente ==False
+    assert usuario.data_altera_senha == None
 
 def test_nao_deve_consultar_usuario_inexistente():
     usuario = usuario_controller.consultar(usuario_teste3)

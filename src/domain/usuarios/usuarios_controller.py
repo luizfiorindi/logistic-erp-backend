@@ -25,7 +25,17 @@ class UsuarioController:
         dados = self.usuario_dto.get_usuario(id_usuario)
         if dados is None:
             return None
-        return Usuario(dados["id"], dados["nome"], dados["email"], "", dados["altera_senha"], dados["ponto_padrao"], dados["ativo"])
+        return Usuario(
+                dados["id"], 
+                dados["nome"], 
+                dados["email"], "", 
+                dados["altera_senha"], 
+                dados["ponto_padrao"], 
+                dados["ativo"], 
+                dados["separador"], 
+                dados["conferente"], 
+                dados["data_altera_senha"]
+            )
 
     def excluir(self, id_usuario: str) -> bool | str:
         return self.usuario_dto.delete_usuario(id_usuario)
