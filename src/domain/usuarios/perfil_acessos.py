@@ -1,5 +1,5 @@
 class PerfilAcesso:
-    def __init__(self, id: int | None, nome: str, ativo: bool, acessos: dict) -> None:
+    def __init__(self, nome: str, acessos: dict, id: int | None = None, ativo: bool = True) -> None:
         self._id = id
         self._nome = nome
         self._ativo = ativo
@@ -13,10 +13,22 @@ class PerfilAcesso:
     def nome(self):
         return self._nome
     
+    @nome.setter
+    def nome(self, valor: str):
+        self._nome = valor
+    
     @property
     def ativo(self):
         return self._ativo
     
+    @ativo.setter
+    def ativo(self, valor: bool):
+        self._ativo = valor
+    
     @property
     def acessos(self):
         return self._acessos
+    
+    @acessos.setter
+    def acessos(self, indice: str, valor: str):
+        self._acessos[indice] = valor
