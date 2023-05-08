@@ -8,11 +8,13 @@ class PerfilAcessoController:
     def salvar(self, perfil: PerfilAcesso):
         return self.perfil_acesso_dto.set_perfil(perfil)
     
-    def consultar(self, id: int):
+    def consultar(self, id: int) -> PerfilAcesso | None:
         return self.perfil_acesso_dto.get_perfil(id)
     
-    def consultar_todos(self):
+    def consultar_todos(self) -> list[PerfilAcesso] | None:
         return self.perfil_acesso_dto.get_perfil_all()
     
     def alterar(self, perfil: PerfilAcesso) -> bool | str:
+        if self.consultar(perfil.id) is None:
+            return "Perfil não econtrado"
         return self.perfil_acesso_dto.update_perfil(perfil)
