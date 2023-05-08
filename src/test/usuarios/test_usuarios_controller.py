@@ -5,7 +5,8 @@ from src.domain.usuarios.usuario_dto_memory import UsuarioDTOMemory
 lista_usuario: list = []
 usuario_teste = Usuario("usuario.teste","Usuario Teste","usuario.teste@teste.com.br","12345")
 usuario_teste2 = Usuario("usuario.teste2","Usuario Teste2","usuario.teste2@teste.com.br","123456")
-usuario_teste3 = Usuario("usuario.teste3","Usuario Teste3","usuario.teste2@teste.com.br","123456")
+usuario_teste3 = Usuario("usuario.teste3","Usuario Teste3","usuario.teste3@teste.com.br","123456")
+usuario_teste4 = Usuario("usuario.teste4","Usuario Teste4","usuario.teste4@teste.com.br","123456")
 
 
 def test_deve_salvar_um_usuario():
@@ -85,4 +86,7 @@ def test_deve_alterar_os_dados_de_um_usuario():
     assert usuario_teste.ativo == usuario_alterado.ativo
     assert usuario_teste.ponto_padrao == usuario_alterado.ponto_padrao
     
-    
+def test_nao_deve_alterar_um_usuario_inexistente():
+    usuario_dto_memory = UsuarioDTOMemory(lista_usuario)
+    usuario_controller = UsuarioController(usuario_dto_memory)
+    assert usuario_controller.alterar(usuario_teste4) == "Usuário não encontrado"

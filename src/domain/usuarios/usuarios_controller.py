@@ -9,6 +9,8 @@ class UsuarioController:
         valida_usuario = self.validar_dados(usuario)
         if not valida_usuario == True:
             return valida_usuario
+        if self.consultar(usuario.id) is not None:
+            return "Usuário já existe"
         set_usuario = self.usuario_dto.set_usuario(usuario)
         if not set_usuario == True:
             return set_usuario
@@ -38,7 +40,11 @@ class UsuarioController:
             )
 
     def excluir(self, id_usuario: str) -> bool | str:
+        if self.consultar(id_usuario) is None:
+            return "Usuário não pode ser excluido ou inexistente"
         return self.usuario_dto.delete_usuario(id_usuario)
     
     def alterar(self, usuario: Usuario) -> bool | str:
+        if self.consultar(usuario.id) is None:
+            return "Usuário não encontrado"
         return self.usuario_dto.update_usuario(usuario)
