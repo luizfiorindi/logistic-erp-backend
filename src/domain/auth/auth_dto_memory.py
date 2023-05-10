@@ -1,5 +1,5 @@
 from src.domain.auth.auth_dto import AuthDTO
-
+from src.domain.auth.valida_senhas import ValidaSenha
 
 class AuthDTOMemory(AuthDTO):
     def __init__(self, lista_logins: list[dict]) -> None:
@@ -19,3 +19,19 @@ class AuthDTOMemory(AuthDTO):
             "cEXPIRADO": "0",
             "cMSG": "Usuário e/ou Senha inválido(s)."
         }
+    
+    def altera_senha(self, id_usuario: str, senha_atual: str, senha_nova: str) -> bool | str:
+        login_data = {}
+        for login in self.lista_logins:
+            if login["id_usuario"] == id_usuario and login["senha"] == senha_atual:
+                login_data = login
+        if not login_data:
+            return "Usuário e/ou Senha inválido(s)."
+        if login_data["senha"] == senha_nova:
+            return "Nova senha não pode ser igual a senha atual"    
+        if not ValidaSenha.validar(senha_nova):
+            return "Nova senha não é uma senha válida"
+        self.lista_logins.remove(login_data)
+        login_data["senha"] = senha_nova
+        self.lista_logins.append(login_data)
+        return True

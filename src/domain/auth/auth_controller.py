@@ -10,3 +10,6 @@ class AuthController:
         if auth_login["cACESSO"] == "0" or auth_login["cEXPIRADO"] == "1":
             return auth_login["cMSG"]
         return True
+    
+    def alterar_senha(self, id_usuario: str, senha_atual: str, senha_nova: str) -> bool | str:
+        return self.auth_dto.altera_senha(id_usuario, senha_atual, senha_nova)
