@@ -1,9 +1,12 @@
 from abc import ABC, abstractmethod
 
 
-class Connetion(ABC):
+class Connection(ABC):
     @abstractmethod
     def query(self, statement: str, params: list):...
 
     @abstractmethod
-    def close(self):...
+    def execute(self, statement: str, params: list) -> bool:...
+
+    @abstractmethod
+    def close(self) -> None:...
