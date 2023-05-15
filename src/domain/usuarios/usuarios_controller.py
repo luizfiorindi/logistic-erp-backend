@@ -24,20 +24,10 @@ class UsuarioController:
         return True
     
     def consultar(self, id_usuario: str) -> Usuario | None:
-        dados = self.usuario_dto.get_usuario(id_usuario)
-        if dados is None:
+        usuario = self.usuario_dto.get_usuario(id_usuario)
+        if usuario is None:
             return None
-        return Usuario(
-                dados["id"], 
-                dados["nome"], 
-                dados["email"], "", 
-                dados["altera_senha"], 
-                dados["ponto_padrao"], 
-                dados["ativo"], 
-                dados["separador"], 
-                dados["conferente"], 
-                dados["data_altera_senha"]
-            )
+        return usuario
 
     def excluir(self, id_usuario: str) -> bool | str:
         if self.consultar(id_usuario) is None:
