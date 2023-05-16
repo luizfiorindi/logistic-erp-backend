@@ -13,7 +13,7 @@ class UsuarioDTOMemory(UsuarioDTO):
                 return us
         return None
 
-    def set_usuario(self, usuario: Usuario) -> bool | str:
+    def set_usuario(self, usuario: Usuario, id_usuario_admin: str) -> bool | str:
         if self.get_usuario(usuario.id) is not None:
                 return "Usuário já existe"
         self.lista_usuarios.append(usuario)
@@ -26,7 +26,7 @@ class UsuarioDTOMemory(UsuarioDTO):
             return True
         return "Usuário não pode ser excluido ou inexistente"
 
-    def update_usuario(self, usuario: Usuario) -> bool | str:
+    def update_usuario(self, usuario: Usuario, id_usuario_admin: str) -> bool | str:
         us = self.get_usuario(usuario.id)
         if us is not None:
             self.lista_usuarios.remove(us)
@@ -42,3 +42,10 @@ class UsuarioDTOMemory(UsuarioDTO):
             self.lista_usuarios.append(us)
             return True
         return "Usuário não encontrado"
+    
+    def update_senha(self, id_usuario: str, nova_senha: str) -> bool | str:
+        usuario = self.get_usuario(id_usuario)
+        if usuario is None:
+            return "Usuário não encontrado"
+        usuario.senha = nova_senha
+        return self.update_usuario(usuario, "")

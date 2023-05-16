@@ -14,7 +14,7 @@ class Usuario:
                  conferente: bool = False,
                  data_altera_senha:datetime | None = None
                  ) -> None:
-        self._id = id
+        self._id = id.upper()
         self._nome = nome
         self._email = email
         self._senha = senha

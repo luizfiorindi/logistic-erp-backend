@@ -27,8 +27,9 @@ class PyodbcConnection(Connection):
             cursor = self.conn.cursor()
             cursor.execute(statement, params)
             cursor.commit()
-        except:
+        except Exception as e:
             cursor.rollback()
+            print(e)
             return False
         return True
 

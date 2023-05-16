@@ -5,13 +5,13 @@ class UsuarioController:
     def __init__(self, usuario_dto: UsuarioDTO) -> None:
         self.usuario_dto = usuario_dto
 
-    def salvar(self, usuario: Usuario) -> bool | str:
+    def salvar(self, usuario: Usuario, id_usuario_admin: str = "") -> bool | str:
         valida_usuario = self.validar_dados(usuario)
         if not valida_usuario == True:
             return valida_usuario
         if self.consultar(usuario.id) is not None:
             return "Usuário já existe"
-        set_usuario = self.usuario_dto.set_usuario(usuario)
+        set_usuario = self.usuario_dto.set_usuario(usuario, id_usuario_admin)
         if not set_usuario == True:
             return set_usuario
         return True
@@ -34,7 +34,10 @@ class UsuarioController:
             return "Usuário não pode ser excluido ou inexistente"
         return self.usuario_dto.delete_usuario(id_usuario)
     
-    def alterar(self, usuario: Usuario) -> bool | str:
+    def alterar(self, usuario: Usuario, id_usuario_admin: str = "") -> bool | str:
         if self.consultar(usuario.id) is None:
             return "Usuário não encontrado"
-        return self.usuario_dto.update_usuario(usuario)
+        return self.usuario_dto.update_usuario(usuario, id_usuario_admin)
+    
+    def altera_senha(self, id_usuario: str, nova_senha: str) -> bool | str:
+        return self.usuario_dto.update_senha(id_usuario, nova_senha)

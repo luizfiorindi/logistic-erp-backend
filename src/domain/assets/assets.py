@@ -1,5 +1,5 @@
 from datetime import datetime
-from pytz import timezone
+from pytz import timezone # type: ignore
 from dotenv import load_dotenv
 import os
 

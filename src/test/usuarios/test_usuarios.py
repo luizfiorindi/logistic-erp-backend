@@ -3,7 +3,7 @@ from src.domain.usuarios.usuarios import Usuario
 
 def test_deve_criar_um_usuario():
     usuario_teste = Usuario("usuario.teste","Usuario Teste","usuario.teste@teste.com.br","12345")
-    assert usuario_teste.id == "usuario.teste"
+    assert usuario_teste.id == "USUARIO.TESTE"
 
 def test_deve_criar_um_usuario_e_alterar_suas_propriedades():
     usuario_teste = Usuario("usuario.teste","Usuario Teste","usuario.teste@teste.com.br","12345")
