@@ -7,7 +7,7 @@ class PerfilAcessoDTOMemory(PerfilAcessoDTO):
         self.lista_perfil = lista_perfil
         super().__init__()
 
-    def set_perfil(self, perfil: PerfilAcesso) -> bool | str:
+    def set_perfil(self, perfil: PerfilAcesso, id_usuario_admin: str) -> bool | str:
         self.lista_perfil.append(perfil)
         return True
     
@@ -22,7 +22,7 @@ class PerfilAcessoDTOMemory(PerfilAcessoDTO):
             return self.lista_perfil
         return None
     
-    def update_perfil(self, perfil: PerfilAcesso) -> bool | str:
+    def update_perfil(self, perfil: PerfilAcesso, id_usuario_admin: str) -> bool | str:
         perfil_atual = self.get_perfil(perfil.id)
         if perfil_atual is None:
             return "Perfil não econtrado"
