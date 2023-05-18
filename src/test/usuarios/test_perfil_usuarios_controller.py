@@ -1,5 +1,9 @@
 from src.domain.usuarios.perfil_usuarios_controller import PerfilUsuarioController
 from src.domain.usuarios.perfil_usuarios_dto_memory import PerfilUsuarioDTOMemory
+from src.infra.database.pyodbc_connection import PyodbcConnection
+from src.domain.usuarios.perfil_usuarios_dto_data_base import PerfilUsuarioDTODataBase
+import pytest
+
 
 def test_deve_adicionar_um_perfil_para_um_usuario():
     perfil_usuario_dto_memory1 = PerfilUsuarioDTOMemory()
@@ -63,3 +67,27 @@ def test_nao_deve_remover_um_perfil_inexistente_de_um_usuario():
     perfil_usuario_controller8.adicionar("teste_usuario", 2)
     assert perfil_usuario_controller8.remover("teste_usuario", 3) == "Perfil não encontrado para esse usuário"
     assert perfil_usuario_controller8.remover("teste_usuario22", 1) == "Perfil não encontrado para esse usuário"
+
+# usando bando de dados
+@pytest.mark.skip(reason="Depende de rede e banco de dados")
+def test_deve_adicionar_um_perfil_para_um_usuario_usando_banco_de_dados():
+    connection = PyodbcConnection()
+    perfil_usuario_dto_data_base = PerfilUsuarioDTODataBase(connection)
+    perfil_usuario_controller = PerfilUsuarioController(perfil_usuario_dto_data_base)
+    assert perfil_usuario_controller.adicionar("USUARIO.TESTE", 22) == True
+
+@pytest.mark.skip(reason="Depende de rede e banco de dados")
+def test_deve_consultar_um_perfil_de_um_usuario_usando_banco_dados():
+    connection = PyodbcConnection()
+    perfil_usuario_dto_data_base = PerfilUsuarioDTODataBase(connection)
+    perfil_usuario_controller = PerfilUsuarioController(perfil_usuario_dto_data_base)
+    perfil_usuario = perfil_usuario_controller.consultar("USUARIO.TESTE")
+    assert perfil_usuario is not None
+    assert perfil_usuario[0]["id_usuario"] == "USUARIO.TESTE"
+
+@pytest.mark.skip(reason="Depende de rede e banco de dados")
+def test_deve_remover_um_perfil_de_um_usuario_usando_banco_de_dados():
+    connection = PyodbcConnection()
+    perfil_usuario_dto_data_base = PerfilUsuarioDTODataBase(connection)
+    perfil_usuario_controller = PerfilUsuarioController(perfil_usuario_dto_data_base)
+    assert perfil_usuario_controller.remover("USUARIO.TESTE", 24) == True
