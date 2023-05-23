@@ -1,0 +1,16 @@
+from flask import Flask, request # type: ignore
+from src.infra.api.http.http_server import HttpServer
+from typing import Callable
+
+
+class FlaskHttpServer(HttpServer):
+    def __init__(self, name: str) -> None:
+        self.app = Flask(name)
+        self.req = request
+        
+    def on(self, method: str, url: str, callback: Callable) -> None:
+        self.app.add_url_rule(url, url, lambda: callback(self.req), methods=[method])
+
+    def run(self) -> None:
+        self.app.run(debug=True)
+    
