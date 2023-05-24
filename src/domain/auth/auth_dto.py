@@ -7,3 +7,6 @@ class AuthDTO(ABC):
 
     @abstractmethod
     def altera_senha(self, id_usuario: str, senha_atual: str, senha_nova: str) -> bool | str:...
+
+    @abstractmethod
+    def get_usuario_acessos(self, id_usuario: str) -> dict | None:...

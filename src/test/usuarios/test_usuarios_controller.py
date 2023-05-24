@@ -6,10 +6,11 @@ from src.infra.database.pyodbc_connection import PyodbcConnection
 import pytest
 
 lista_usuario: list = []
-usuario_teste = Usuario("usuario.teste","Usuario Teste","usuario.teste@teste.com.br","12345")
-usuario_teste2 = Usuario("usuario.teste2","Usuario Teste2","usuario.teste2@teste.com.br","123456")
+usuario_teste = Usuario("usuario.teste","Usuario Teste","usuario.teste@teste.com.br","@Autlog123")
+usuario_teste2 = Usuario("usuario.teste2","Usuario Teste2","usuario.teste2@teste.com.br","@Autlog123")
 usuario_teste3 = Usuario("usuario.teste3","Usuario Teste3","usuario.teste3@teste.com.br","123456")
 usuario_teste4 = Usuario("usuario.teste4","Usuario Teste4","usuario.teste4@teste.com.br","123456")
+usuario_teste123 = Usuario("usuario.teste2","Usuario Teste2","usuario.teste2@teste.com.br","@Autlog123")
 
 def test_deve_salvar_um_usuario():
     usuario_dto_memory = UsuarioDTOMemory(lista_usuario)
@@ -114,7 +115,7 @@ def test_deve_salvar_um_usuario_usando_banco_de_dados():
     connection = PyodbcConnection()
     usuario_dto_database = UsuarioDTODataBase(connection)
     usuario_controller = UsuarioController(usuario_dto_database)
-    assert usuario_controller.salvar(usuario_teste3) == True
+    assert usuario_controller.salvar(usuario_teste123) == True
 
 @pytest.mark.skip(reason="Depende de conexão de rede e banco de dados")    
 def test_deve_alterar_um_usuario_usando_banco_de_dados():
@@ -129,7 +130,7 @@ def test_deve_alterar_um_usuario_usando_banco_de_dados():
     usuario.separador = True
     usuario.conferente = True
     usuario.altera_senha = False
-    assert usuario_controller.alterar(usuario, "LUIZ.FIORINDI") == True
+    assert usuario_controller.alterar(usuario, "SISTEMA") == True
 
 @pytest.mark.skip(reason="Depende de conexão de rede e banco de dados")
 def test_deve_alterar_a_senha_de_um_usuario_usando_banco_de_dados():

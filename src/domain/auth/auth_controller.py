@@ -13,3 +13,6 @@ class AuthController:
     
     def alterar_senha(self, id_usuario: str, senha_atual: str, senha_nova: str) -> bool | str:
         return self.auth_dto.altera_senha(id_usuario, senha_atual, senha_nova)
+    
+    def usuario_acessos(self, id_usuario: str) -> dict | None:
+        return self.auth_dto.get_usuario_acessos(id_usuario)

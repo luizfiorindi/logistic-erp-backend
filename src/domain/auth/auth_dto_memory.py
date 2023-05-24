@@ -2,8 +2,9 @@ from src.domain.auth.auth_dto import AuthDTO
 from src.domain.auth.valida_senhas import ValidaSenha
 
 class AuthDTOMemory(AuthDTO):
-    def __init__(self, lista_logins: list[dict]) -> None:
+    def __init__(self, lista_logins: list[dict], usuarios_acessos: list[dict] = []) -> None:
         self.lista_logins = lista_logins
+        self.usuarios_acessos = usuarios_acessos
         super().__init__()
 
     def valida_login(self, id_usuario: str, senha: str) -> dict:
@@ -35,3 +36,9 @@ class AuthDTOMemory(AuthDTO):
         login_data["senha"] = senha_nova
         self.lista_logins.append(login_data)
         return True
+    
+    def get_usuario_acessos(self, id_usuario: str) -> dict | None:
+        for usuario_acessos in self.usuarios_acessos:
+            if usuario_acessos["CODIGO_US"] == id_usuario:
+                return usuario_acessos
+        return None 
