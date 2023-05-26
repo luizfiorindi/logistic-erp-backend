@@ -1,6 +1,7 @@
 from datetime import timedelta
 from src.domain.assets.assets import get_data_atual
 from src.infra.api.tools.pyjwt_handle import PyJWTHandle
+from src.infra.api.tools.jwt_generator import JWTGenerator
 from src.domain.assets.environ_variables import EnvironVariables
 
 env_var = EnvironVariables()
@@ -32,7 +33,7 @@ def test_deve_decodificar_um_jwt():
     assert decoded_jwt["aud"] == "Autlog ERP"
     assert decoded_jwt["sub"] == "usuario.teste"
 
-def test_validar_um_jwt_com_criptografia_privada():
+def test_deve_validar_um_jwt_com_criptografia_privada():
     jwt = PyJWTHandle()
     date_now = get_data_atual()
     date_exp = date_now + timedelta(minutes=120)
@@ -51,3 +52,15 @@ def test_validar_um_jwt_com_criptografia_privada():
     assert decoded_jwt["iss"] == "https:matriz.autlog.com.br"
     assert decoded_jwt["aud"] == "Autlog ERP"
     assert decoded_jwt["sub"] == "usuario.teste"
+
+def test_deve_validar_um_jwt_com_criptografia_privada_usando_jwt_generator():
+    jwt = PyJWTHandle()
+    jwt_generator = JWTGenerator(jwt)
+    access_token = jwt_generator.create_access_token("sub_teste")
+    refresh_token = jwt_generator.create_refresh_token("sub_teste")
+    decoded_refresh_token = jwt.decode(refresh_token, env_var.public_key, env_var.crypto_algorithm, options={"audience": env_var.audience})
+    decoded_access_token = jwt.decode(access_token, env_var.public_key, env_var.crypto_algorithm, options={"audience": env_var.audience})
+    assert decoded_access_token.get("sub") == "sub_teste"
+    assert decoded_access_token.get("refresh") == None
+    assert decoded_refresh_token.get("sub") == "sub_teste"
+    assert decoded_refresh_token.get("refresh") == True 

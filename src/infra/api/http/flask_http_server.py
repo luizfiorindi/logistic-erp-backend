@@ -9,8 +9,7 @@ class FlaskHttpServer(HttpServer):
         self.req = request
         
     def on(self, method: str, url: str, callback: Callable) -> None:
-        self.app.add_url_rule(url, url, lambda: callback(self.req), methods=[method])
+        self.app.add_url_rule(url, url, lambda: callback(self.req.get_json()), methods=[method])
 
     def run(self) -> None:
         self.app.run(debug=True)
-    

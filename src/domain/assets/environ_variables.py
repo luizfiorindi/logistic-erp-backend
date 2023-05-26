@@ -14,6 +14,11 @@ class EnvironVariables():
         self._timezone = os.getenv("TIMEZONE")
         self._public_key = os.getenv("PUBLIC_KEY")
         self._private_key = os.getenv("PRIVATE_KEY")
+        self._access_token_exp_minutes = os.getenv("ACCESS_TOKEN_EXP_MINUTES")
+        self._refresh_token_exp_minutes = os.getenv("REFRESH_TOKEN_EXP_MINUTES")
+        self._base_url = os.getenv("BASE_URL")
+        self._audience = os.getenv("AUDIENCE")
+        self._crypto_algorithm = os.getenv("CRYPTO_ALGORITHM")
 
     @property
     def driver(self):
@@ -46,3 +51,23 @@ class EnvironVariables():
     @property
     def private_key(self):
         return self._private_key
+    
+    @property
+    def access_token_exp_minutes(self):
+        return self._access_token_exp_minutes
+    
+    @property
+    def refresh_token_exp_minutes(self):
+        return self._refresh_token_exp_minutes
+    
+    @property
+    def base_url(self):
+        return self._base_url
+    
+    @property
+    def audience(self):
+        return self._audience
+    
+    @property
+    def crypto_algorithm(self):
+        return self._crypto_algorithm
