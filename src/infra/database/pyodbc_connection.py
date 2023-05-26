@@ -1,17 +1,16 @@
 from src.infra.database.database_connection import Connection
-from dotenv import load_dotenv
+from src.domain.assets.environ_variables import EnvironVariables
 import pyodbc # type: ignore
-import os
 
-load_dotenv()
 
 class PyodbcConnection(Connection):
     def __init__(self) -> None:
-        driver = os.environ["DRIVER"]
-        server = os.environ["SERVER"]
-        data_base = os.environ["DATABASE"]
-        uid = os.environ["UID"]
-        pwd = os.environ["PWD"]
+        env_var = EnvironVariables()
+        driver = env_var.driver
+        server = env_var.server
+        data_base = env_var.database
+        uid = env_var.uid
+        pwd = env_var.pwd
         self.str_conn = f"DRIVER={driver};SERVER={server};DATABASE={data_base};UID={uid};PWD={pwd}"
         self.conn = pyodbc.connect(self.str_conn)
         super().__init__()

@@ -1,14 +1,12 @@
 from datetime import datetime
 from pytz import timezone # type: ignore
-from dotenv import load_dotenv
-import os
+from src.domain.assets.environ_variables import EnvironVariables
 import rsa
-import pathlib
 
-load_dotenv()
+env_var = EnvironVariables()
 
 def get_data_atual() -> datetime:
-    fuso_horario = os.environ["TIMEZONE"]
+    fuso_horario = env_var.timezone
     data_atual = datetime.now(tz=timezone(fuso_horario))
     return data_atual
 
