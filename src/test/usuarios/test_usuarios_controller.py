@@ -95,34 +95,44 @@ def test_nao_deve_alterar_um_usuario_inexistente():
     assert usuario_controller.alterar(usuario_teste4) == "Usuário não encontrado"
 
 # testes usando banco de dados
-@pytest.mark.skip(reason="Depende de conexão de rede e banco de dados")
-def test_deve_consultar_um_usuario_usando_banco_de_dados():
+try:
     connection = PyodbcConnection()
     usuario_dto_database = UsuarioDTODataBase(connection)
     usuario_controller = UsuarioController(usuario_dto_database)
-    usuario = usuario_controller.consultar("SISTEMA")
-    assert usuario.id == "SISTEMA"
-    assert usuario.nome == "SISTEMA"
-    assert usuario.email == "sistema@autlog.com.br"
-    assert usuario.ativo == False
+    is_connected = True
+except:
+    is_connected = False
+
+def test_deve_consultar_um_usuario_usando_banco_de_dados():
+    if not is_connected:
+        pytest.skip("Depende de conexão de rede e banco de dados")
+    usuario_teste29 = Usuario("usuario.teste29", "Usuario Teste 29", "usuario.teste29@teste.com", "@Teste123")
+    usuario_controller.salvar(usuario_teste29, "admin")
+    usuario = usuario_controller.consultar("USUARIO.TESTE29")
+    usuario_controller.excluir("USUARIO.TESTE29")
+    assert usuario.id == "USUARIO.TESTE29"
+    assert usuario.nome == "Usuario Teste 29"
+    assert usuario.email == "usuario.teste29@teste.com"
+    assert usuario.ativo == True
     assert usuario.ponto_padrao == None
-    assert usuario.altera_senha == False
+    assert usuario.altera_senha == True
     assert usuario.separador == False
     assert usuario.conferente ==False
 
-@pytest.mark.skip(reason="Depende de conexão de rede e banco de dados")
 def test_deve_salvar_um_usuario_usando_banco_de_dados():
-    connection = PyodbcConnection()
-    usuario_dto_database = UsuarioDTODataBase(connection)
-    usuario_controller = UsuarioController(usuario_dto_database)
-    assert usuario_controller.salvar(usuario_teste123) == True
+    if not is_connected:
+        pytest.skip("Depende de conexão de rede e banco de dados")
+    usuario_teste29 = Usuario("USUARIO_TESTE29", "Usuario Teste 29", "usuario.teste29@teste.com", "@Teste123")
+    retorno = usuario_controller.salvar(usuario_teste29)
+    usuario_controller.excluir("USUARIO_TESTE29")
+    assert retorno == True
 
-@pytest.mark.skip(reason="Depende de conexão de rede e banco de dados")    
 def test_deve_alterar_um_usuario_usando_banco_de_dados():
-    connection = PyodbcConnection()
-    usuario_dto_database = UsuarioDTODataBase(connection)
-    usuario_controller = UsuarioController(usuario_dto_database)
-    usuario = usuario_controller.consultar("usuario.teste")
+    if not is_connected:
+        pytest.skip("Depende de conexão de rede e banco de dados")
+    usuario_teste29 = Usuario("USUARIO_TESTE29", "Usuario Teste 29", "usuario.teste29@teste.com", "@Teste123")
+    usuario_controller.salvar(usuario_teste29)
+    usuario = usuario_controller.consultar("USUARIO_TESTE29")
     usuario.nome = "Usuario Teste0"
     usuario.email = "usuario.teste0@teste.com.br"
     usuario.ativo = False
@@ -130,18 +140,22 @@ def test_deve_alterar_um_usuario_usando_banco_de_dados():
     usuario.separador = True
     usuario.conferente = True
     usuario.altera_senha = False
-    assert usuario_controller.alterar(usuario, "SISTEMA") == True
+    retorno = usuario_controller.alterar(usuario, "admin")
+    usuario_controller.excluir("USUARIO_TESTE29")
+    assert retorno == True
 
-@pytest.mark.skip(reason="Depende de conexão de rede e banco de dados")
 def test_deve_alterar_a_senha_de_um_usuario_usando_banco_de_dados():
-    connection = PyodbcConnection()
-    usuario_dto_database = UsuarioDTODataBase(connection)
-    usuario_controller = UsuarioController(usuario_dto_database)
-    assert usuario_controller.altera_senha("usuario.teste", "@Autlog123") == True
+    if not is_connected:
+        pytest.skip("Depende de conexão de rede e banco de dados")
+    usuario_teste29 = Usuario("USUARIO_TESTE29", "Usuario Teste 29", "usuario.teste29@teste.com", "@Teste123")
+    usuario_controller.salvar(usuario_teste29)
+    retorno = usuario_controller.altera_senha("USUARIO_TESTE29", "@Autlog123")
+    usuario_controller.excluir("USUARIO_TESTE29")
+    assert retorno == True
 
-@pytest.mark.skip(reason="Depende de conexão de rede e banco de dados")
 def test_deve_excluir_um_usuario_usando_banco_de_dados():
-    connection = PyodbcConnection()
-    usuario_dto_database = UsuarioDTODataBase(connection)
-    usuario_controller = UsuarioController(usuario_dto_database)
-    assert usuario_controller.excluir("usuario.teste3") == True
+    if not is_connected:
+        pytest.skip("Depende de conexão de rede e banco de dados")
+    usuario_teste29 = Usuario("USUARIO_TESTE29", "Usuario Teste 29", "usuario.teste29@teste.com", "@Teste123")
+    usuario_controller.salvar(usuario_teste29)
+    assert usuario_controller.excluir("USUARIO_TESTE29") == True

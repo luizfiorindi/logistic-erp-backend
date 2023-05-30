@@ -72,44 +72,68 @@ def test_nao_deve_alterar_um_perfil_inexistente():
     assert perfil_acesso_controller.alterar(perfil_teste3) == "Perfil não econtrado"
 
 # usando banco de dados
-@pytest.mark.skip(reason="Depende de uma conexão com rede e banco de dados")
-def test_deve_consultar_mais_de_um_perfil_usando_banco_de_dados():
+try:
     connection = PyodbcConnection()
     perfil_acesso_dto_database = PerfilAcessoDTODataBase(connection)
     perfil_acesso_controller = PerfilAcessoController(perfil_acesso_dto_database)
+    is_connected = True
+except:
+    is_connected = False
+       
+def test_deve_consultar_mais_de_um_perfil_usando_banco_de_dados():
+    if not is_connected:
+        pytest.skip("Depende de rede e banco de dados")
     lista_perfil = perfil_acesso_controller.consultar_todos()
     assert lista_perfil is not None
     
-@pytest.mark.skip(reason="Depende de uma conexão com rede e banco de dados")
-def test_deve_consultar_um_perfil_usando_banco_de_dados():
-    connection = PyodbcConnection()
-    perfil_acesso_dto_database = PerfilAcessoDTODataBase(connection)
-    perfil_acesso_controller = PerfilAcessoController(perfil_acesso_dto_database)
-    perfil_consulta = perfil_acesso_controller.consultar(1)
+def test_deve_consultar_um_perfil_usando_banco_de_dados ():
+    if not is_connected:
+        pytest.skip("Depende de rede e banco de dados")
+    acessos_teste = create_acessos()
+    acessos_teste["cMENU_TI_PA"] = "1"
+    acessos_teste["cTI_PA"] = "1"
+    perfil_teste = PerfilAcesso("PERFIL TESTE", acessos_teste)
+    perfil_acesso_controller.salvar(perfil_teste, "SISTEMA")
+    lista_perfil = perfil_acesso_controller.consultar_todos()
+    for perfil in lista_perfil:
+        if perfil.nome == "PERFIL TESTE":
+            id_perfil = perfil.id
+    perfil_consulta = perfil_acesso_controller.consultar(id_perfil)
+    connection.execute("delete from TB_PERFIL_ACESSO where iCODIGO_PA = ?",[id_perfil])
     assert perfil_consulta is not None
-    assert perfil_consulta.nome == "ALTERA SCORE CARD"
-    assert perfil_consulta.acessos.get("cALTERA_SCORE_CARD_PA") == "1"
+    assert perfil_consulta.nome == "PERFIL TESTE"
+    assert perfil_consulta.acessos.get("cMENU_TI_PA") == "1"
+    
 
-@pytest.mark.skip(reason="Depende de uma conexão com rede e banco de dados")
 def test_deve_salvar_um_perfil_usando_banco_de_dados():
-    connection = PyodbcConnection()
-    perfil_acesso_dto_database = PerfilAcessoDTODataBase(connection)
-    perfil_acesso_controller = PerfilAcessoController(perfil_acesso_dto_database)
+    if not is_connected:
+        pytest.skip("Depende de rede e banco de dados")
     acessos_teste = create_acessos()
     acessos_teste["cMENU_TI_PA"] = "1"
     acessos_teste["cTI_PA"] = "1"
     perfil_teste = PerfilAcesso("perfil teste", acessos_teste)
-    assert perfil_acesso_controller.salvar(perfil_teste, "SISTEMA") == True
+    retorno = perfil_acesso_controller.salvar(perfil_teste, "SISTEMA") == True
+    connection.execute("delete from TB_PERFIL_ACESSO where cnome_pa = ?",[perfil_teste.nome])
+    assert retorno == True
 
-@pytest.mark.skip(reason="Depende de uma conexão com rede e banco de dados")
 def test_deve_alterar_um_perfil_usando_banco_de_dados():
-    connection = PyodbcConnection()
-    perfil_acesso_dto_database = PerfilAcessoDTODataBase(connection)
-    perfil_acesso_controller = PerfilAcessoController(perfil_acesso_dto_database)
-    perfil_teste = perfil_acesso_controller.consultar(24)
+    if not is_connected:
+        pytest.skip("Depende de rede e banco de dados")
+    acessos_teste = create_acessos()
+    acessos_teste["cMENU_TI_PA"] = "1"
+    acessos_teste["cTI_PA"] = "1"
+    perfil_teste = PerfilAcesso("PERFIL TESTE", acessos_teste)
+    perfil_acesso_controller.salvar(perfil_teste, "SISTEMA")
+    lista_perfil = perfil_acesso_controller.consultar_todos()
+    for perfil in lista_perfil:
+        if perfil.nome == "PERFIL TESTE":
+            id_perfil = perfil.id
+    perfil_teste = perfil_acesso_controller.consultar(id_perfil)
     assert perfil_teste is not None
     perfil_teste.ativo = False
     perfil_teste.acessos["cMENU_TI_PA"] = "0"
     perfil_teste.acessos["cTI_PA"] = "0"
     perfil_teste.nome = "perfil teste inativo"
-    assert perfil_acesso_controller.alterar(perfil_teste, "sistema") == True
+    retorno = perfil_acesso_controller.alterar(perfil_teste, "sistema") == True
+    connection.execute("delete from TB_PERFIL_ACESSO where iCODIGO_PA = ?",[id_perfil])
+    assert retorno == True

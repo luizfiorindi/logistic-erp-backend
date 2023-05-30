@@ -1,8 +1,15 @@
-from src.domain.auth.auth_controller import AuthController
-from src.domain.auth.auth_dto_memory import AuthDTOMemory
-from src.domain.auth.auth_dto_database import AuthDTODataBase
-from src.infra.database.pyodbc_connection import PyodbcConnection
 import pytest
+from src.domain.auth.auth_controller import AuthController
+from src.domain.auth.auth_dto_database import AuthDTODataBase
+from src.domain.auth.auth_dto_memory import AuthDTOMemory
+from src.domain.usuarios.acessos import create_acessos
+from src.domain.usuarios.perfil_acessos import PerfilAcesso
+from src.domain.usuarios.perfil_acessos_controller import PerfilAcessoController
+from src.domain.usuarios.perfil_acessos_dto_database import PerfilAcessoDTODataBase
+from src.domain.usuarios.usuarios import Usuario
+from src.domain.usuarios.usuarios_controller import UsuarioController
+from src.domain.usuarios.usuarios_dto_database import UsuarioDTODataBase
+from src.infra.database.pyodbc_connection import PyodbcConnection
 
 lista_logins = [
     {"id_usuario": "teste.teste" , "senha": "@Autlog123", "cACESSO": "1", "cEXPIRADO": "0", "cMSG": "Usuário e Senha corretos."},
@@ -73,42 +80,37 @@ def test_nao_deve_consultar_os_acessos_de_um_usuario_sem_acessos():
     assert acessos is None
     
 # testes com banco de dados
-@pytest.mark.skip(reason="Depende de conexão de rede e banco")
+try:
+    connection = PyodbcConnection()
+    auth_dto_data_base = AuthDTODataBase(connection)
+    auth_controller = AuthController(auth_dto_data_base)
+    usuario_dto_database = UsuarioDTODataBase(connection)
+    usuario_controller = UsuarioController(usuario_dto_database)
+    perfil_acesso_dto_database = PerfilAcessoDTODataBase(connection)
+    perfil_acesso_controller = PerfilAcessoController(perfil_acesso_dto_database)
+    isconnected = True
+except:
+    isconnected = False
+
 def test_deve_fazer_um_login_usando_banco_de_dados():
-    connection = PyodbcConnection()
-    auth_dto_data_base = AuthDTODataBase(connection)
-    auth_controller = AuthController(auth_dto_data_base)
-    assert auth_controller.login("teste.ti", "@Autlog124") == True
+    if not isconnected:
+        pytest.skip("Depende de conexão de rede e banco")
+    usuario_teste29 = Usuario("USUARIO_TESTE29", "Usuario Teste 29", "usuario.teste29@teste.com", "@Teste123", False)
+    usuario_controller.salvar(usuario_teste29)
+    retorno = auth_controller.login("USUARIO_TESTE29", "@Teste123")
+    usuario_controller.excluir("USUARIO_TESTE29")
+    assert retorno == True
 
-@pytest.mark.skip(reason="Depende de conexão de rede e banco")
 def test_nao_deve_fazer_um_login_sem_acesso_usando_banco_de_dados():
-    connection = PyodbcConnection()
-    auth_dto_data_base = AuthDTODataBase(connection)
-    auth_controller = AuthController(auth_dto_data_base)
-    assert auth_controller.login("sistema", "") == "Usuário e/ou Senha inválido(s)."
+    if not isconnected:
+        pytest.skip("Depende de conexão de rede e banco")
+    assert auth_controller.login("USUARIO_TESTE29", "@Teste123") == "Usuário e/ou Senha inválido(s)."
 
-@pytest.mark.skip(reason="Depende de conexão de rede e banco")
 def test_deve_alterar_a_senha_de_um_login_valido_usando_banco_de_dados():
-    connection = PyodbcConnection()
-    auth_dto_data_base = AuthDTODataBase(connection)
-    auth_controller = AuthController(auth_dto_data_base)
-    assert auth_controller.alterar_senha("teste.ti", "@Autlog123" , "@Autlog124") == True
-
-@pytest.mark.skip(reason="Depende de conexão de rede e banco")
-def test_deve_consultar_os_acessos_de_um_usuario_usando_banco_de_dados():
-    connection = PyodbcConnection()
-    auth_dto_data_base = AuthDTODataBase(connection)
-    auth_controller= AuthController(auth_dto_data_base)
-    acessos = auth_controller.usuario_acessos("USUARIO.TESTE")
-    assert acessos is not None
-    assert acessos["CODIGO_US"] == "USUARIO.TESTE"
-    assert acessos["cCADASTRO_TRANSP_PA"] == "1"
-    assert acessos["cTRANSPORTE_PA"] == "0"
-   
-@pytest.mark.skip(reason="Depende de conexão de rede e banco")
-def test_nao_deve_consultar_os_acessos_de_um_usuario_sem_acessos_usando_banco_de_dados():
-    connection = PyodbcConnection()
-    auth_dto_data_base = AuthDTODataBase(connection)
-    auth_controller= AuthController(auth_dto_data_base)
-    acessos = auth_controller.usuario_acessos("teste.teste")
-    assert acessos is None
+    if not isconnected:
+        pytest.skip("Depende de conexão de rede e banco")
+    usuario_teste29 = Usuario("USUARIO_TESTE29", "Usuario Teste 29", "usuario.teste29@teste.com", "@Teste123")
+    usuario_controller.salvar(usuario_teste29)
+    retorno = auth_controller.alterar_senha("USUARIO_TESTE29", "@Teste123" , "@Teste124") == True
+    usuario_controller.excluir("USUARIO_TESTE29")
+    assert retorno == True

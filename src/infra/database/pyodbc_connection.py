@@ -12,7 +12,7 @@ class PyodbcConnection(Connection):
         uid = env_var.uid
         pwd = env_var.pwd
         self.str_conn = f"DRIVER={driver};SERVER={server};DATABASE={data_base};UID={uid};PWD={pwd}"
-        self.conn = pyodbc.connect(self.str_conn)
+        self.conn = pyodbc.connect(self.str_conn, timeout=2)
         super().__init__()
 
     def query(self, statement: str, params: list):
