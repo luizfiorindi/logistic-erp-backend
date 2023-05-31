@@ -33,3 +33,10 @@ class JWTGenerator():
             "refresh": True
         }
         return self.jwt.encode(payload, self.env_var.private_key, self.env_var.crypto_algorithm)
+    
+    def validate_token(self, token: str) -> dict | None:
+        try:
+            decoded_token = self.jwt.decode(token, self.env_var.public_key, self.env_var.crypto_algorithm, options={"audience": self.env_var.audience})
+        except:
+            return None
+        return decoded_token
