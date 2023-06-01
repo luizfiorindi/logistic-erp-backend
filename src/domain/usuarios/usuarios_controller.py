@@ -1,5 +1,6 @@
 from src.domain.usuarios.usuarios import Usuario
 from src.domain.usuarios.usuarios_dto import UsuarioDTO
+from src.domain.assets.assets import valida_email
 
 class UsuarioController:
     def __init__(self, usuario_dto: UsuarioDTO) -> None:
@@ -21,6 +22,8 @@ class UsuarioController:
             return "ID do usuário inválido"
         if usuario.nome == "":
             return "NOME do usuário inválido"
+        if not valida_email(usuario.email):
+            return "Email do usuário inválido"
         return True
     
     def consultar(self, id_usuario: str) -> Usuario | None:
