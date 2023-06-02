@@ -19,4 +19,5 @@ class AuthMiddleware:
             return {"msg": "Acesso não autorizado."}, 401
         if self.auth_controller.usuario_acessos(decoded_token["sub"]) is None:
             return {"msg": "Acesso não autorizado."}, 401
+        req["id_sub"] = decoded_token["sub"]
         return callback(req, authorization)
