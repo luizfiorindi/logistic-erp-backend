@@ -1,32 +1,45 @@
 import requests # type: ignore
 import pytest
 
-BASE_URL = "http://localhost:5000"
-LOGIN_URL = BASE_URL + "/login"
-REFRESH_URL = BASE_URL + "/refresh_access"
-ALTERA_SENHA_URL = BASE_URL + "/altera_senha"
-USUARIO_ACESSOS_URL = BASE_URL + "/usuario_acessos"
 
-try:
-    res = requests.get(BASE_URL)
-except:
-   pytest.skip("Precisa de servidor HTTP", allow_module_level=True)
+@pytest.fixture(scope="module")
+def inicial():
+    BASE_URL = "http://localhost:5000"
+    LOGIN_URL = BASE_URL + "/login"
+    REFRESH_URL = BASE_URL + "/refresh_access"
+    ALTERA_SENHA_URL = BASE_URL + "/altera_senha"
+    USUARIO_ACESSOS_URL = BASE_URL + "/usuario_acessos"
+    try:
+        requests.get(BASE_URL)
+    except:
+        pytest.skip("Precisa de servidor HTTP", allow_module_level=True)
+    return {
+        "BASE_URL": BASE_URL, 
+        "LOGIN_URL": LOGIN_URL, 
+        "REFRESH_URL": REFRESH_URL, 
+        "ALTERA_SENHA_URL": ALTERA_SENHA_URL, 
+        "USUARIO_ACESSOS_URL": USUARIO_ACESSOS_URL
+    }
 
-def test_deve_fazer_um_login():
+def test_deve_fazer_um_login(inicial):
+    LOGIN_URL = inicial["LOGIN_URL"]
     payload = {"id_usuario": "USUARIO.TESTE", "senha": "@Autlog124"}
     res = requests.post(url=LOGIN_URL, json=payload)
     data = res.json()
     assert res.status_code == 200
     assert data.get("acesso") == True
 
-def test_nao_deve_fazer_um_login_com_credenciais_incorretas():
+def test_nao_deve_fazer_um_login_com_credenciais_incorretas(inicial):
+    LOGIN_URL = inicial["LOGIN_URL"]
     payload = {"id_usuario": "USUARIO.FAKE", "senha": "@Autlog124"}
     res = requests.post(LOGIN_URL, json=payload)
     data = res.json()
     assert res.status_code == 401
     assert data.get("acesso") == False
 
-def test_deve_atualizar_os_tokens_de_acesso():
+def test_deve_atualizar_os_tokens_de_acesso(inicial):
+    LOGIN_URL = inicial["LOGIN_URL"]
+    REFRESH_URL = inicial["REFRESH_URL"]
     payload = {"id_usuario": "USUARIO.TESTE", "senha": "@Autlog124"}
     res = requests.post(url=LOGIN_URL, json=payload)
     data = res.json()
@@ -38,14 +51,16 @@ def test_deve_atualizar_os_tokens_de_acesso():
     assert data.get("access_token") is not None
     assert data.get("refresh_token") is not None
 
-def test_nao_deve_atualizar_os_tokens_de_acesso_com_token_expirado_ou_invalido():
+def test_nao_deve_atualizar_os_tokens_de_acesso_com_token_expirado_ou_invalido(inicial):
+    REFRESH_URL = inicial["REFRESH_URL"]
     auth ={"Authorization": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL21hdHJpei5hdXRsb2cuY29tLmJyIiwiYXVkIjoiQVVUTE9HIEVSUCIsImlhdCI6MTY4NTQ2ODU5Ny42Mzc3MTMsImV4cCI6MTY4NTUwNDU5Ny42Mzc3MTMsInN1YiI6IkxVSVouRklPUklOREkiLCJyZWZyZXNoIjp0cnVlfQ.HX1ofgOUI-HIRmwSs6EODnanGCQPBKpD1sWXNh2qE2TzTA-QmETs-nfoMaT4ldmEikPiLAfuwf0Od674PfY_HX49YDD5x7EZctsBES-naZ6e-mcqjE_GEbaAdMsUMFpcucGILjoBaigFvVNlrjP2i8ecccRKz0qDH2zB5UyP_pk"}
     res = requests.post(REFRESH_URL, json={}, headers=auth)
     data = res.json()
     assert res.status_code == 401
     assert data.get("msg") == "Acesso não autorizado"
 
-def test_deve_alterar_a_senha_de_um_usuario():
+def test_deve_alterar_a_senha_de_um_usuario(inicial):
+    ALTERA_SENHA_URL = inicial["ALTERA_SENHA_URL"]
     payload1 = { "id_usuario": "USUARIO.TESTE", "senha": "@Autlog124","nova_senha": "@Autlog125"}
     payload2 = { "id_usuario": "USUARIO.TESTE", "senha": "@Autlog125","nova_senha": "@Autlog126"}
     payload3 = { "id_usuario": "USUARIO.TESTE", "senha": "@Autlog126","nova_senha": "@Autlog124"}
@@ -62,14 +77,17 @@ def test_deve_alterar_a_senha_de_um_usuario():
     assert data2.get("status") == True
     assert data3.get("status") == True
 
-def test_nao_deve_alterar_a_senha_de_um_usuario_incorreto():
+def test_nao_deve_alterar_a_senha_de_um_usuario_incorreto(inicial):
+    ALTERA_SENHA_URL = inicial["ALTERA_SENHA_URL"]
     payload = { "id_usuario": "USUARIO.FAKE", "senha": "@Autlog124","nova_senha": "@Autlog125"}
     res = requests.post(ALTERA_SENHA_URL, json=payload)
     data = res.json()
     assert res.status_code == 401
     assert data.get("status") == False
 
-def test_deve_consultar_os_acessos_de_um_usuario():
+def test_deve_consultar_os_acessos_de_um_usuario(inicial):
+    LOGIN_URL = inicial["LOGIN_URL"]
+    USUARIO_ACESSOS_URL = inicial["USUARIO_ACESSOS_URL"]
     payload = {"id_usuario": "USUARIO.TESTE", "senha": "@Autlog124"}
     res = requests.post(url=LOGIN_URL, json=payload)
     data = res.json()
@@ -81,7 +99,9 @@ def test_deve_consultar_os_acessos_de_um_usuario():
     assert res.status_code == 200
     assert data["acessos"]["CODIGO_US"] == "USUARIO.TESTE"
 
-def test_nao_deve_consultar_os_acessos_de_um_usuario_incorreto():
+def test_nao_deve_consultar_os_acessos_de_um_usuario_incorreto(inicial):
+    LOGIN_URL = inicial["LOGIN_URL"]
+    USUARIO_ACESSOS_URL = inicial["USUARIO_ACESSOS_URL"]
     payload = {"id_usuario": "USUARIO.TESTE", "senha": "@Autlog124"}
     res = requests.post(url=LOGIN_URL, json=payload)
     data = res.json()
