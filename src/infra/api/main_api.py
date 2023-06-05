@@ -1,8 +1,12 @@
 from src.domain.auth.auth_controller import AuthController
 from src.domain.auth.auth_dto_database import AuthDTODataBase
-from src.infra.api.application.auth_api_controller import AuthAPIController
+from src.domain.usuarios.usuarios_controller import UsuarioController
+from src.domain.usuarios.usuarios_dto_database import UsuarioDTODataBase
+from src.infra.api.application.controllers.auth_api_controller import AuthAPIController
 from src.infra.api.application.middlewares.auth_middleware import AuthMiddleware
-from src.infra.api.application.routes_api_controller import RoutesAPIController
+from src.infra.api.application.routes.routes_auth_api_controller import RoutesAuthAPIController
+from src.infra.api.application.controllers.usuarios_api_controller import UsuariosAPIController
+from src.infra.api.application.routes.routes_usuarios_api_controller import RoutesUsuariosAPIController
 from src.infra.api.http.flask_http_server import FlaskHttpServer
 from src.infra.api.tools.pyjwt_handle import PyJWTHandle
 from src.infra.database.pyodbc_connection import PyodbcConnection
@@ -15,7 +19,11 @@ pyjwt_handle = PyJWTHandle()
 httpserver = FlaskHttpServer(__name__)
 auth_api_controller = AuthAPIController(auth_controller, pyjwt_handle)
 auth_middleware = AuthMiddleware(pyjwt_handle, auth_controller)
-RoutesAPIController(httpserver, auth_api_controller, auth_middleware)
+usuario_dto_database = UsuarioDTODataBase(connection)
+usuario_controller = UsuarioController(usuario_dto_database)
+usuarios_api_controller = UsuariosAPIController(usuario_controller, auth_controller)
+RoutesAuthAPIController(httpserver, auth_api_controller, auth_middleware)
+RoutesUsuariosAPIController(httpserver, auth_middleware, usuarios_api_controller)
 
 if __name__ == "__main__":
     httpserver.run()
