@@ -19,6 +19,7 @@ class EnvironVariables():
         self._base_url = os.getenv("BASE_URL")
         self._audience = os.getenv("AUDIENCE")
         self._crypto_algorithm = os.getenv("CRYPTO_ALGORITHM")
+        self._base_path_log = os.getenv("BASE_PATH_LOG")
 
     @property
     def driver(self):
@@ -71,3 +72,7 @@ class EnvironVariables():
     @property
     def crypto_algorithm(self):
         return self._crypto_algorithm
+    
+    @property
+    def base_path_log(self):
+        return self._base_path_log

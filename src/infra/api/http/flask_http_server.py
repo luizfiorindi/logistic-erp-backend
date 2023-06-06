@@ -1,10 +1,16 @@
-from flask import Flask, request # type: ignore
+from flask import Flask, request
+from src.domain.assets.environ_variables import EnvironVariables
+from src.domain.assets.log_config import LOGConfig
 from src.infra.api.http.http_server import HttpServer
 from typing import Callable
 
 
+
 class FlaskHttpServer(HttpServer):
     def __init__(self, name: str) -> None:
+        self.env_var = EnvironVariables()
+        log_path = self.env_var.base_path_log + "http.log"
+        LOGConfig(log_path)
         self.app = Flask(name)
         self.req = request
         
