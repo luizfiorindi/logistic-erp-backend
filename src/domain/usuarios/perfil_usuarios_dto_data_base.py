@@ -8,7 +8,7 @@ class PerfilUsuarioDTODataBase(PerfilUsuarioDTO):
         super().__init__()
     
     def add_usuario_perfil(self, id_usuario: str, id_perfil: int) -> bool | str:
-        sql = "insert TB_PERFIL_USUARIO (cCOD_US_PU, iCOD_PA_PU) values (?, ?)"
+        sql = "insert into TB_PERFIL_USUARIO (cCOD_US_PU, iCOD_PA_PU) values (?, ?)"
         params = [id_usuario, id_perfil]
         retorno = self.connection.execute(sql, params)
         if not retorno:

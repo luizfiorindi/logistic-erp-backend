@@ -43,7 +43,7 @@ class PerfilAcessoDTODataBase(PerfilAcessoDTO):
         return perfil
     
     def set_perfil(self, perfil: PerfilAcesso, id_usuario_admin: str) -> bool | str:
-        sql = "insert TB_PERFIL_ACESSO (cNOME_PA, cATIVO_PA, cCOD_US_CAD_PA, dDAT_CAD_PA"
+        sql = "insert into TB_PERFIL_ACESSO (cNOME_PA, cATIVO_PA, cCOD_US_CAD_PA, dDAT_CAD_PA"
         values = "values (?,?,?,?"
         ativo = "1" if perfil.ativo else "0"
         data_atual = get_data_atual()

@@ -29,7 +29,7 @@ class UsuarioDTODataBase(UsuarioDTO):
         return usuario    
 
     def set_usuario(self, usuario: Usuario, id_usuario_admin: str) -> bool | str:
-        sql = """insert usuarios ( codigo_us
+        sql = """insert into usuarios ( codigo_us
                                  , nome_us
                                  , email_us
                                  , cAtivo
