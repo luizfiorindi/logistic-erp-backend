@@ -9,9 +9,6 @@ from typing import Callable
 
 class FlaskHttpServer(HttpServer):
     def __init__(self, name: str) -> None:
-        self.env_var = EnvironVariables()
-        log_path = self.env_var.base_path_log + "http.log"
-        LOGConfig(log_path)
         self.app = Flask(name)
         self.req = request
         CORS(self.app)

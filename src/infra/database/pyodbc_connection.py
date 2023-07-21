@@ -13,8 +13,7 @@ class PyodbcConnection(Connection):
         data_base = env_var.database
         uid = env_var.uid
         pwd = env_var.pwd
-        path_log = env_var.base_path_log + "database.log"
-        self.log = LOGConfig(path_log).get_log(__name__)
+        self.log = LOGConfig().get_log(__name__)
         self.str_conn = f"DRIVER={driver};SERVER={server};DATABASE={data_base};UID={uid};PWD={pwd}"
         self.conn = pyodbc.connect(self.str_conn, timeout=2)
         super().__init__()
