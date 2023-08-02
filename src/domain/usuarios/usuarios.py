@@ -23,7 +23,7 @@ class Usuario:
         self._ativo = ativo
         self._separador = separador
         self._conferente = conferente
-        self._data_altera_senha = data_altera_senha
+        self._data_altera_senha = data_altera_senha.isoformat() if data_altera_senha is not None else None
 
     @property
     def id(self):
@@ -99,4 +99,4 @@ class Usuario:
     
     @data_altera_senha.setter
     def data_altera_senha(self, valor: datetime):
-        self._data_altera_senha = valor
+        self._data_altera_senha = valor.isoformat() if valor is not None else None
