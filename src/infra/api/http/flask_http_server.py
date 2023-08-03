@@ -1,7 +1,5 @@
 from flask import Flask, request
 from flask_cors import CORS # type:ignore
-from src.domain.assets.environ_variables import EnvironVariables
-from src.domain.assets.log_config import LOGConfig
 from src.infra.api.http.http_server import HttpServer
 from typing import Callable
 
