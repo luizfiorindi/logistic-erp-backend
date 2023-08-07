@@ -1,0 +1,473 @@
+openapi: "3.0.0"
+info:
+  version: "1"
+  title: "Autlog ERP API"
+  description: "API do sistema Autlog ERP"
+servers:
+  - url: https://localhost:5000/
+  - description: Development server 
+paths:
+  /usuarios/salvar:
+    post:
+      summary: Salvar usuario
+      tags:
+        - usuarios
+      operationId: "usuariosSalvar"
+      description: "Salvar um novo usuário"
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/usuario"
+      responses:
+        200:
+          description: "Usuário salvo com sucesso"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuariosReDefault"
+        401:
+          description: "Acesso não autorizado"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuariosReDefault"
+        403:
+          description: "Acesso não autorizado"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuariosReDefault"
+        415:
+          description: "Parâmetros incorretos"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuariosReDefault"
+      security:
+        - BearerAuth: []
+  /usuarios/consultar:
+    post:
+      tags:
+        - usuarios
+      summary: Consultar usuario
+      operationId: "usuariosConsultar"
+      description: "Consultar um usuário"
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/id_usuario"
+      responses:
+        200:
+          description: "Usuário retornado"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuario"
+        401:
+          description: "Acesso não autorizado"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuariosReDefault"
+        403:
+          description: "Acesso não autorizado"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuariosReDefault"
+        415:
+          description: "Parâmetros incorretos"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuariosReDefault"
+      security:
+        - BearerAuth: []
+  /usuarios/excluir:
+    post:
+      tags:
+        - usuarios
+      summary: Excluir usuario
+      operationId: "usuariosExcluir"
+      description: "Excluir um usuário"
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/id_usuario"
+      responses:
+        200:
+          description: "Usuário excluído com sucesso"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuariosReDefault"
+        401:
+          description: "Acesso não autorizado"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuariosReDefault"
+        403:
+          description: "Acesso não autorizado"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuariosReDefault"
+        415:
+          description: "Parâmetros incorretos"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuariosReDefault"
+      security:
+        - BearerAuth: []
+  /usuarios/alterar:
+    post:
+      tags:
+        - usuarios
+      summary: Alterar usuario
+      operationId: "usuariosAlterar"
+      description: "Alterar um usuário"
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/usuario"
+      responses:
+        200:
+          description: "Usuário alterado com sucesso"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuariosReDefault"
+        401:
+          description: "Acesso não autorizado"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuariosReDefault"
+        403:
+          description: "Acesso não autorizado"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuariosReDefault"
+        415:
+          description: "Parâmetros incorretos"
+          content:
+            application/json:
+              schema:
+                type: "string"
+      security:
+        - BearerAuth: []
+  /usuarios/alterar_senha:
+    post:
+      tags:
+        - usuarios
+      summary: Alterar senha usuario
+      operationId: "usuariosAlterar_senha"
+      description: "Alterar a senha de um usuário"
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/alterar_senha"
+      responses:
+        200:
+          description: "Senha alterada com sucesso"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuariosReDefault"
+        401:
+          description: "Acesso não autorizado"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuariosReDefault"
+        403:
+          description: "Acesso não autorizado"
+          content:
+            application/json:
+              schema:
+                type: "string"
+        415:
+          description: "Parâmetros incorretos"
+          content:
+            application/json:
+              schema:
+                type: "string"
+      security:
+        - BearerAuth: []
+  /login:
+    post:
+      operationId: "authLogin"
+      tags:
+        - auth
+      summary: Login
+      description: "Efetuar um login"
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/loginRequest"
+      responses:
+        200:
+          description: "Login efetuado com sucesso"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/loginResponse"
+        401:
+          description: "Login não efetuado"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/loginResponse"
+        415:
+          description: "Parâmetros incorretos"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/defaultResponse"
+  /refresh_access:
+    post:
+      operationId: "AuthRefreshAccess"
+      tags:
+        - auth
+      summary: Atualizar Token
+      description: "Atualizar o token"
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: "string"
+      responses:
+        200:
+          description: "Token atualizado com sucesso"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/atualizaTokenResponse"
+        400:
+          description: "Authorization:Bearer token' não informado"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/defaultResponse"
+        401:
+          description: "Acesso não autorizado"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/defaultResponse"
+      security:
+        - BearerAuth: []
+  /altera_senha:
+    post:
+      operationId: "AuthAlteraSenha"
+      tags:
+        - auth
+      summary: Alterar senha
+      description: "Alterar a senha"
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/alteraSenhaRequest"
+      responses:
+        200:
+          description: "Senha alterada com sucesso"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/alteraSenhaResponse"
+        401:
+          description: "Senha não alterada"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/alteraSenhaResponse"
+        415:
+          description: "Parâmetros incorretos"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/defaultResponse"
+  /usuario_acessos:
+    post:
+      operationId: "AuthUsuarioAcessos"
+      tags:
+        - auth
+      summary: Acessos
+      description: "Acessos do usuário"
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/acessosRequest"
+      responses:
+        200:
+          description: "Acessos retornados com sucesso"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/acessosResponse"
+        401:
+          description: "Acesso não autorizado"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/defaultResponse"
+        415:
+          description: "Parâmetros incorretos"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/defaultResponse"
+      security:
+        - BearerAuth: []
+components:
+  securitySchemes:
+    BearerAuth:
+      type: "http"
+      scheme: "bearer"
+      bearerFormat: "JWT"
+  schemas:
+    usuario:
+      properties:
+        id:
+          nullable: false
+          type: "string"
+        nome:
+          nullable: false
+          type: "string"
+        email:
+          nullable: false
+          type: "string"
+        senha:
+          nullable: true
+          type: "string"
+        altera_senha:
+          nullable: false
+          type: "boolean"
+        ponto_padrao:
+          nullable: false
+          type: "integer"
+        ativo:
+          nullable: false
+          type: "boolean"
+        separador:
+          nullable: false
+          type: "boolean"
+        conferente:
+          nullable: false
+          type: "boolean"
+        data_altera_senha:
+          nullable: true
+          type: "string"
+    usuariosReDefault:
+      properties:
+        msg:
+          nullable: false
+          type: "string"
+        status:
+          nullable: true
+          type: "boolean"
+    id_usuario:
+      properties:
+        id_usuario:
+          nullable: false
+          type: "string"
+    alterar_senha:
+      properties:
+        id_usuario:
+          nullable: false
+          type: "string"
+        nova_senha:
+          nullable: false
+          type: "string"
+    loginRequest:
+      properties:
+        id_usuario:
+          nullable: false
+          type: "string"
+        senha:
+          nullable: false
+          type: "string"
+    loginResponse:
+      properties:
+        acesso:
+          nullable: false
+          type: "boolean"
+        access_token:
+          nullable: true
+          type: "string"
+        refresh_token:
+          nullable: true
+          type: "string"
+        msg:
+          nullable: false
+          type: "string"
+    defaultResponse:
+      properties:
+        msg:
+          nullable: false
+          type: "string"
+    atualizaTokenResponse:
+      properties:
+        access_token:
+          nullable: false
+          type: "string"
+        refresh_token:
+          nullable: false
+          type: "string"
+    alteraSenhaResponse:
+      properties:
+        msg:
+          nullable: false
+          type: "string"
+        status:
+          nullable: false
+          type: "boolean"
+    alteraSenhaRequest:
+      properties:
+        id_usuario:
+          nullable: false
+          type: "string"
+        senha:
+          nullable: false
+          type: "string"
+        nova_senha:
+          nullable: false
+          type: "string"
+    acessosResponse:
+      properties:
+        acessos:
+          nullable: false
+          type: "array"
+          items:
+            $ref: "#/components/schemas/acessoObject"
+    acessosRequest:
+      properties:
+        id_usuario:
+          nullable: false
+          type: "string"
+    acessoObject:
+      properties:
+        acesso:
+          nullable: false
+          type: "boolean"
+
