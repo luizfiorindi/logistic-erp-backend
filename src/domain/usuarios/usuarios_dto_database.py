@@ -118,3 +118,22 @@ class UsuarioDTODataBase(UsuarioDTO):
             if row.cACESSO == "0" or row.cALTERADO == "0":
                 return row.cMSG
         return True
+
+    def get_usuarios(self) -> list[Usuario] | None:
+        usuarios: list[Usuario] = []
+        rows = self.connection.query("select * from usuarios order by codigo_us",[])
+        if not rows:
+            return None
+        for row in rows:
+            usuarios.append(Usuario(
+                id= row.codigo_us,
+                nome= row.nome_us, 
+                email= row.email_us, 
+                altera_senha= True if row.cALTERA_SENHA_US == "1" else False,
+                ponto_padrao= row.nCOD_PONTO_PADRAO_US,
+                ativo= True if row.cAtivo == "1" else False,
+                separador= True if row.cSEPARADOR == "1" else False,
+                conferente= True if row.cCONFERENTE == "1" else False,
+                data_altera_senha= row.dALTERACAO_SENHA_US
+            ))
+        return usuarios

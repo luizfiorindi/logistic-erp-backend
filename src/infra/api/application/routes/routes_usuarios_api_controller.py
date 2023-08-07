@@ -19,6 +19,7 @@ class RoutesUsuariosAPIController:
         self.consultar()
         self.alterar()
         self.alterar_senha()
+        self.consultar_usuarios()
     
     def salvar(self) -> None:
         callback = self.auth_middleware.valida_acesso
@@ -59,3 +60,12 @@ class RoutesUsuariosAPIController:
             "/usuarios/alterar_senha",
             lambda req, authorization:callback(req=req, authorization=authorization, callback=self.usuarios_api_controller.altera_senha)
         )
+    
+    def consultar_usuarios(self) -> None:
+        callback = self.auth_middleware.valida_acesso
+        self.http_server.on(
+            "POST",
+            "/usuarios/consultar_varios",
+            lambda req, authorization:callback(req=req, authorization=authorization, callback=self.usuarios_api_controller.consultar_usuarios)
+        )
+        

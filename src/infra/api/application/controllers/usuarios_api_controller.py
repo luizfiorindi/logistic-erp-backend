@@ -101,3 +101,27 @@ class UsuariosAPIController:
         if not retorno == True:
             return {"msg": retorno, "status": False}
         return {"msg": "Senha alterada com sucesso", "status": True}
+    
+    def consultar_usuarios(self, req: dict, *_):
+        if self.usuario_acessos.consultar(req["id_sub"]) == False:
+            return {"msg": "Acesso não autorizado"}, 403
+        retorno = self.usuario_controller.consultar_usuarios()
+        if retorno is None:
+            return {"msg": "Usuários não encontrados"}, 404
+        usuarios: list[dict] = []
+        for us in retorno:
+            usuarios.append({
+                "id": us.id,
+                "nome": us.nome,
+                "email": us.email,
+                "altera_senha": us.altera_senha,
+                "ativo": us.ativo,
+                "ponto_padrao": us.ponto_padrao,
+                "separador": us.separador,
+                "conferente": us.conferente,
+                "data_altera_senha": us.data_altera_senha,
+            })
+        return {
+            "usuarios": usuarios
+        }            
+        

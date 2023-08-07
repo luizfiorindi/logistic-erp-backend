@@ -11,6 +11,7 @@ def inicial():
     CONSULTAR_URL = BASE_URL + "/usuarios/consultar"
     ALTERAR_URL = BASE_URL + "/usuarios/alterar"
     ALTERA_SENHA_URL = BASE_URL + "/usuarios/alterar_senha"
+    CONSULTAR_USUARIOS_URL = BASE_URL + "/usuarios/consultar_varios"
     try:
         requests.get(BASE_URL)
     except:
@@ -31,7 +32,8 @@ def inicial():
         "EXCLUIR_URL": EXCLUIR_URL,
         "CONSULTAR_URL": CONSULTAR_URL,
         "ALTERAR_URL": ALTERAR_URL,
-        "ALTERA_SENHA_URL": ALTERA_SENHA_URL
+        "ALTERA_SENHA_URL": ALTERA_SENHA_URL,
+        "CONSULTAR_USUARIOS_URL": CONSULTAR_USUARIOS_URL
     }
         
 def test_deve_salvar_um_usuario_e_excluir(inicial):
@@ -186,3 +188,9 @@ def test_deve_alterar_a_senha_de_um_usuario(inicial):
     data = res.json()
     assert res.status_code == 200
     assert data["status"] == True
+
+def test_deve_consultar_varios_usuarios(inicial):
+    auth = inicial["auth"]
+    CONSULTAR_USUARIOS_URL = inicial["CONSULTAR_USUARIOS_URL"]
+    res = requests.post(CONSULTAR_USUARIOS_URL, json={}, headers=auth)
+    assert res.status_code == 200

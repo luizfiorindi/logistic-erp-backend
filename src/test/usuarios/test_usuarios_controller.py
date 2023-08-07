@@ -159,3 +159,9 @@ def test_deve_excluir_um_usuario_usando_banco_de_dados():
     usuario_teste29 = Usuario("USUARIO_TESTE29", "Usuario Teste 29", "usuario.teste29@teste.com", "@Teste123")
     usuario_controller.salvar(usuario_teste29)
     assert usuario_controller.excluir("USUARIO_TESTE29") == True
+
+def test_deve_consultar_um_lista_de_usuarios():
+    if not is_connected:
+        pytest.skip("Depende de conexão de rede e banco de dados")
+    usuarios = usuario_controller.consultar_usuarios()
+    assert usuarios is not None

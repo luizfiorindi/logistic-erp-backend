@@ -1,4 +1,11 @@
 # Todos os testes devem ser criados na pasta test.
+
 # Todos os testes criados devem iniciar com o nome test_ seguido do nome do módulo ou classe que esta sendo testado.
+
 # Para rodar os testes, executar no terminal o comando pytest na raíz do diretório AUTLOG_ERP".
-teste
+
+# Para rodar os testes de um módulo: 
+#   pytest ./src/test/diretorio/test_*.py
+
+# Para rodar apenas um teste:
+#   pytest ./src/test/diretorio/test_*.py::test_*

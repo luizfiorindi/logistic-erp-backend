@@ -16,3 +16,6 @@ class UsuarioDTO(ABC):
 
     @abstractmethod
     def update_senha(self, id_usuario: str, nova_senha: str) -> bool | str:...
+
+    @abstractmethod
+    def get_usuarios(self) -> list[Usuario] | None:...

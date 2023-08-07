@@ -49,3 +49,6 @@ class UsuarioDTOMemory(UsuarioDTO):
             return "Usuário não encontrado"
         usuario.senha = nova_senha
         return self.update_usuario(usuario, "")
+
+    def get_usuarios(self) -> list[Usuario] | None:
+        return None

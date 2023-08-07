@@ -44,3 +44,7 @@ class UsuarioController:
     
     def altera_senha(self, id_usuario: str, nova_senha: str) -> bool | str:
         return self.usuario_dto.update_senha(id_usuario, nova_senha)
+    
+    def consultar_usuarios(self) -> list[Usuario] | None:
+        usuarios = self.usuario_dto.get_usuarios()
+        return usuarios
