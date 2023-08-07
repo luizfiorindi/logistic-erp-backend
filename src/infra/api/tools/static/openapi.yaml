@@ -207,6 +207,46 @@ paths:
                 type: "string"
       security:
         - BearerAuth: []
+  /usuarios/consultar_varios:
+    post:
+      operationId: "usuariosConsultarVarios"
+      tags:
+        - usuarios
+      summary: Consultar varios
+      description: "Consultar vários usuários"
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: "string"
+      responses:
+        200:
+          description: "Usuários consultados com sucesso"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/lista_usuarios"
+        401:
+          description: "Acesso não autorizado"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuariosReDefault"
+        404:
+          description: "Dados não encontrados"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuariosReDefault"
+        415:
+          description: "Parâmetro incorretos"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/usuariosReDefault"
+      security:
+        - BearerAuth: []
   /login:
     post:
       operationId: "authLogin"
@@ -470,4 +510,11 @@ components:
         acesso:
           nullable: false
           type: "boolean"
+    lista_usuarios:
+      properties:
+        usuarios:
+          nullable: false
+          type: "array"
+          items:
+            $ref: "#/components/schemas/usuario"
 
