@@ -1,10 +1,9 @@
 import logging
 
 class LOGConfig:
-    def __init__(self, file_name: str) -> None:
-        self.set_log(file_name)
 
-    def set_log(self, file_name: str):
+    @staticmethod
+    def set_log(file_name: str):
         logging.basicConfig(
             filename=file_name,
             level=logging.DEBUG,
@@ -12,5 +11,6 @@ class LOGConfig:
             format="%(asctime)s %(levelname)s %(name)s %(threadName)s : %(message)s"
         )
 
-    def get_log(self, name: str):
+    @staticmethod
+    def get_log(name: str):
         return logging.getLogger(name)
