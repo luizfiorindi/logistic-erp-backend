@@ -10,3 +10,9 @@ class AuthDTO(ABC):
 
     @abstractmethod
     def get_usuario_acessos(self, id_usuario: str) -> dict | None:...
+
+    @abstractmethod
+    def gera_token_recupera_senha(self, id_usuario: str, ip: str) -> None | str:...
+    
+    @abstractmethod
+    def valida_token_senha(self, id_usuario: str, token: str) -> bool:...
