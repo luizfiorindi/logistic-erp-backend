@@ -83,9 +83,9 @@ def test_nao_deve_consultar_os_acessos_de_um_usuario_sem_acessos():
 try:
     connection = PyodbcConnection()
     auth_dto_data_base = AuthDTODataBase(connection)
-    auth_controller = AuthController(auth_dto_data_base)
     usuario_dto_database = UsuarioDTODataBase(connection)
     usuario_controller = UsuarioController(usuario_dto_database)
+    auth_controller = AuthController(auth_dto_data_base, usuario_controller, connection)
     perfil_acesso_dto_database = PerfilAcessoDTODataBase(connection)
     perfil_acesso_controller = PerfilAcessoController(perfil_acesso_dto_database)
     isconnected = True
@@ -114,3 +114,25 @@ def test_deve_alterar_a_senha_de_um_login_valido_usando_banco_de_dados():
     retorno = auth_controller.alterar_senha("USUARIO_TESTE29", "@Teste123" , "@Teste124") == True
     usuario_controller.excluir("USUARIO_TESTE29")
     assert retorno == True
+
+def test_deve_gerar_um_token_para_recuperar_senha():
+    resposta = auth_controller.recuperar_senha('BRUNO','192.168.0.69')
+    assert resposta == True
+
+def test_nao_deve_gerar_um_token_para_usuario_invalido():
+    resposta = auth_controller.recuperar_senha('ZEQUINHA','192.168.0.69')
+    assert isinstance(resposta, str)
+
+def test_deve_retornar_token_valido():
+    token = auth_dto_data_base.gera_token_recupera_senha('BRUNO', '192.168.0.0')
+    resposta = auth_controller.validar_token_senha('BRUNO',token)
+    assert resposta == True
+
+def test_deve_retornar_usuario_token_invalido():
+    token = auth_dto_data_base.gera_token_recupera_senha('BRUNO', '192.168.0.0')
+    resposta = auth_controller.validar_token_senha('LUIZ.FIORINDI',token)
+    assert resposta == False
+
+def test_deve_retornar_token_invalido():
+    resposta = auth_controller.validar_token_senha('BRUNO','123456')
+    assert resposta == False
