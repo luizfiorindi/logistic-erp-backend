@@ -19,7 +19,7 @@ class Usuario:
         self._email = email
         self._senha = senha
         self._altera_senha = altera_senha
-        self._ponto_padrao = ponto_padrao
+        self._ponto_padrao = int(ponto_padrao) if ponto_padrao is not None else None
         self._ativo = ativo
         self._separador = separador
         self._conferente = conferente
@@ -67,7 +67,7 @@ class Usuario:
     
     @ponto_padrao.setter
     def ponto_padrao(self, valor: int):
-        self._ponto_padrao = valor
+        self._ponto_padrao = int(valor) if valor is not None else None
     
     @property
     def ativo(self):

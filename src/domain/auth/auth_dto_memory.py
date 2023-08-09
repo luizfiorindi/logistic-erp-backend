@@ -43,6 +43,5 @@ class AuthDTOMemory(AuthDTO):
                 return usuario_acessos
         return None 
     
-    def gera_token_recupera_senha(self, id_usuario: str, ip: str) -> bool | str:
-        if isinstance(id_usuario,str) :
-            return True 
+        
+        

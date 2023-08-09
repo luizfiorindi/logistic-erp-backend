@@ -24,10 +24,8 @@ class AuthController:
         return self.auth_dto.get_usuario_acessos(id_usuario)
     
     def recuperar_senha(self, id_usuario: str, ip: str) -> bool | str:
-        usuario : Usuario
         usuario = self.usuario_controller.consultar(id_usuario)
-
-        if usuario == None or not usuario.ativo:
+        if usuario is None or not usuario.ativo:
             return "Usuário inválido"
         
         token = self.auth_dto.gera_token_recupera_senha(id_usuario, ip)
