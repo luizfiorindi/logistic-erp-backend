@@ -16,9 +16,9 @@ class UsuariosAPIController:
         nome = req.get("nome")
         email = req.get("email")
         senha = str(req.get("senha")) if req.get("senha") else ""
-        altera_senha = bool(req.get("altera_senha")) if req.get("altera_senha") else True
+        altera_senha = bool(req.get("altera_senha")) if req.get("altera_senha") is not None else True
         ponto_padrao = req.get("ponto_padrao") 
-        ativo = bool(req.get("ativo")) if req.get("ativo") else True
+        ativo = bool(req.get("ativo")) if req.get("ativo") is not None else True
         separador = bool(req.get("separador")) if req.get("separador") else False
         conferente = bool(req.get("conferente")) if req.get("conferente") else False
         if not id or not nome or not email:
