@@ -40,7 +40,7 @@ class AuthAPIController:
             return {"msg": "'Authorization:Bearer token' não informado."}, 400
         decoded_token = self.jwt_generator.validate_token(token)
         if decoded_token is None or not decoded_token.get("refresh"):
-            return {"msg": "Acesso não autorizado"}, 401
+            return {"msg": "Acesso não autorizado"}, 400
         access_token = self.jwt_generator.create_access_token(decoded_token["sub"])
         refresh_token = self.jwt_generator.create_refresh_token(decoded_token["sub"])
         return {
