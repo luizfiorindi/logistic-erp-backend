@@ -37,7 +37,7 @@ class UsuariosAPIController:
             return {"msg": "Parâmetros incorretos"}, 415
         retorno = self.usuario_controller.consultar(id_usuario)
         if retorno is None:
-            return {"msg": "Usuário não encontrado", "usuario": None}
+            return {"msg": "Usuário não encontrado", "usuario": None}, 404
         return {
             "msg": "",
             "usuario": {
