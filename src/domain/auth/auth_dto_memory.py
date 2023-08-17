@@ -1,3 +1,4 @@
+from random import randint
 from src.domain.auth.auth_dto import AuthDTO
 from src.domain.auth.valida_senhas import ValidaSenha
 
@@ -41,7 +42,14 @@ class AuthDTOMemory(AuthDTO):
         for usuario_acessos in self.usuarios_acessos:
             if usuario_acessos["CODIGO_US"] == id_usuario:
                 return usuario_acessos
-        return None 
+        return None
     
+    def gera_token_recupera_senha(self, id_usuario: str, ip: str) -> str | None:
+        codigo_random = str(randint(1, 1000000))
+        codigo_random = codigo_random.zfill(6)
+        return codigo_random
+    
+    def valida_token_senha(self, id_usuario: str, token: str) -> bool:
+        return True
         
         
