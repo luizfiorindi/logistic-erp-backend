@@ -17,6 +17,7 @@ class RoutesAuthAPIController:
             self.auth_atualiza_access_token()
             self.auth_altera_senha()
             self.auth_usuario_acessos()
+            self.auth_recupera_senha_token()
            
     def auth_login(self) -> None:
         self.http_server.on("POST", "/login", self.auth_api_controller.login)
@@ -34,3 +35,6 @@ class RoutesAuthAPIController:
            "/usuario_acessos", 
            lambda req, authorization:callback(req=req, authorization=authorization, callback=self.auth_api_controller.usuario_acessos)
         )
+    
+    def auth_recupera_senha_token(self) -> None:
+         self.http_server.on("POST", "/recupera_senha_token", self.auth_api_controller.recupera_senha_token)

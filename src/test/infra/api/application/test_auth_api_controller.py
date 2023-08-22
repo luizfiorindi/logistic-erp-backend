@@ -9,6 +9,7 @@ def inicial():
     REFRESH_URL = BASE_URL + "/refresh_access"
     ALTERA_SENHA_URL = BASE_URL + "/altera_senha"
     USUARIO_ACESSOS_URL = BASE_URL + "/usuario_acessos"
+    RECUPERA_SENHA_URL = BASE_URL +  "/recupera_senha_token"
     try:
         requests.get(BASE_URL)
     except:
@@ -18,7 +19,8 @@ def inicial():
         "LOGIN_URL": LOGIN_URL, 
         "REFRESH_URL": REFRESH_URL, 
         "ALTERA_SENHA_URL": ALTERA_SENHA_URL, 
-        "USUARIO_ACESSOS_URL": USUARIO_ACESSOS_URL
+        "USUARIO_ACESSOS_URL": USUARIO_ACESSOS_URL,
+        "RECUPERA_SENHA_URL": RECUPERA_SENHA_URL,
     }
 
 def test_deve_fazer_um_login(inicial):
@@ -112,3 +114,10 @@ def test_nao_deve_consultar_os_acessos_de_um_usuario_incorreto(inicial):
     data = res.json()
     assert res.status_code == 200
     assert data["acessos"] == None
+
+def test_deve_gerar_um_token_de_recuracao_de_senha(inicial):
+    URL = inicial['RECUPERA_SENHA_URL']
+    res = requests.post(url=URL, json={"id_usuario": "sistema", "ip": "192.168.0.01"})
+    data = res.json()
+    assert res.status_code == 200
+    assert data["msg"] == "Token enviado com sucesso"

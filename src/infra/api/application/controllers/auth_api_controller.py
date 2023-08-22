@@ -59,7 +59,7 @@ class AuthAPIController:
             return {
                 "msg": retorno,
                 "status": False
-            }, 401
+            }, 400
         return {
             "msg": "Senha alterada com sucesso.",
             "status": True
@@ -71,3 +71,13 @@ class AuthAPIController:
             return {"msg": "Parâmetros incorretos."}, 415
         acessos = self.auth_controller.usuario_acessos(id_usuario)
         return {"acessos": acessos}
+    
+    def recupera_senha_token(self, req: dict, authorization):
+        id_usuario = req.get("id_usuario")
+        ip = req.get("ip")
+        if id_usuario is None or ip is None:
+            return {"msg": "Parâmetros incorretos."}, 415
+        token_enviado = self.auth_controller.recuperar_senha(id_usuario, ip)
+        if not token_enviado == True:
+            return {"msg": token_enviado}, 400
+        return {"msg": "Token enviado com sucesso"}
