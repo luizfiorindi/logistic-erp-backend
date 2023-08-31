@@ -12,7 +12,7 @@ class FlaskHttpServer(HttpServer):
         CORS(self.app)
         
     def on(self, method: str, url: str, callback: Callable) -> None:
-        self.app.add_url_rule(url, url, lambda: callback(req=self.req.get_json(), authorization=self.req.authorization), methods=[method])
-
+        self.app.add_url_rule(url, url, lambda: callback(req=self.req.get_json(), authorization=self.req.authorization, ip=self.req.remote_addr), methods=[method])
+    
     def run(self) -> None:
         self.app.run(debug=True)

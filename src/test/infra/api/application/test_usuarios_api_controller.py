@@ -17,8 +17,8 @@ def inicial():
     except:
         pytest.skip("Precisa de servidor HTTP", allow_module_level=True)
 
-    res = requests.post(LOGIN_URL, json={"id_usuario": "USUARIO.TESTE", "senha": "@Autlog124"})
-    res2 = requests.post(LOGIN_URL, json={"id_usuario": "USUARIO.TESTE2", "senha": "@Autlog122"})
+    res = requests.post(LOGIN_URL, json={"id_usuario": "SISTEMA", "senha": "@Autlog124"})
+    res2 = requests.post(LOGIN_URL, json={"id_usuario": "SISTEMA2", "senha": "@Autlog122"})
     data = res.json()
     data2 = res2.json()
     access_token = data["access_token"]
@@ -107,7 +107,7 @@ def test_nao_deve_consultar_um_usuario_inexistente(inicial):
     CONSULTAR_URL = inicial["CONSULTAR_URL"]
     res = requests.post(CONSULTAR_URL, json={"id_usuario": "USUARIO.APITESTE"}, headers=auth)
     data = res.json()
-    assert res.status_code == 200
+    assert res.status_code == 404
     assert data["usuario"] is None
 
 def test_nao_deve_consultar_um_usuario_sem_permissao(inicial):

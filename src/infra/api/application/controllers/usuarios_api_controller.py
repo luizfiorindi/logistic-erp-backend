@@ -9,7 +9,7 @@ class UsuariosAPIController:
         self.usuario_controller = usuario_controller
         self.usuario_acessos = UsuarioAPIAcessos(auth_controller)
 
-    def salvar(self, req: dict, *_):
+    def salvar(self, req: dict, **_):
         if self.usuario_acessos.salvar(req["id_sub"]) == False:
             return {"msg": "Acesso não autorizado"}, 403
         id = req.get("id")
@@ -29,7 +29,7 @@ class UsuariosAPIController:
             return {"msg": retorno, "status": False}
         return {"msg": "Usuário salvo com sucesso", "status": True}
 
-    def consultar(self, req: dict, *_):
+    def consultar(self, req: dict, **_):
         if self.usuario_acessos.consultar(req["id_sub"]) == False:
             return {"msg": "Acesso não autorizado"}, 403
         id_usuario = req.get("id_usuario")
@@ -53,7 +53,7 @@ class UsuariosAPIController:
             }
         }
 
-    def excluir(self, req: dict, *_):
+    def excluir(self, req: dict, **_):
         if self.usuario_acessos.excluir(req["id_sub"]) == False:
             return {"msg": "Acesso não autorizado"}, 403
         id_usuario = req.get("id_usuario")
@@ -64,7 +64,7 @@ class UsuariosAPIController:
             return {"msg": retorno, "status": False}
         return {"msg": "Usuário excluído com sucesso", "status": True}
     
-    def alterar(self, req: dict, *_):
+    def alterar(self, req: dict, **_):
         if self.usuario_acessos.alterar(req["id_sub"]) == False:
             return {"msg": "Acesso não autorizado"}, 403
         id = req.get("id")
@@ -90,7 +90,7 @@ class UsuariosAPIController:
             return {"msg": retorno, "status": False}
         return {"msg": "Usuário alterado com sucesso", "status": True}
 
-    def altera_senha(self, req: dict, *_):
+    def altera_senha(self, req: dict, **_):
         if self.usuario_acessos.alterar_senha(req["id_sub"]) == False:
             return {"msg": "Acesso não autorizado"}, 403
         id_usuario = req.get("id_usuario")
@@ -102,7 +102,7 @@ class UsuariosAPIController:
             return {"msg": retorno, "status": False}
         return {"msg": "Senha alterada com sucesso", "status": True}
     
-    def consultar_usuarios(self, req: dict, *_):
+    def consultar_usuarios(self, req: dict, **_):
         if self.usuario_acessos.consultar(req["id_sub"]) == False:
             return {"msg": "Acesso não autorizado"}, 403
         retorno = self.usuario_controller.consultar_usuarios()
