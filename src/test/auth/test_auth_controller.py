@@ -132,7 +132,7 @@ def test_deve_alterar_a_senha_de_um_login_valido_usando_banco_de_dados():
 def test_deve_gerar_um_token_para_recuperar_senha():
     if not isconnected:
         pytest.skip("Depende de conexão de rede e banco")
-    resposta = auth_controller.recuperar_senha('BRUNO','192.168.0.69')
+    resposta = auth_controller.recuperar_senha('SISTEMA','192.168.0.69')
     assert resposta == True
 
 def test_nao_deve_gerar_um_token_para_usuario_invalido():
@@ -144,19 +144,20 @@ def test_nao_deve_gerar_um_token_para_usuario_invalido():
 def test_deve_retornar_token_valido():
     if not isconnected:
         pytest.skip("Depende de conexão de rede e banco") 
-    token = auth_dto_data_base.gera_token_recupera_senha('BRUNO', '192.168.0.0')
-    resposta = auth_controller.validar_token_senha('BRUNO',token)
+    token = auth_dto_data_base.gera_token_recupera_senha('SISTEMA', '192.168.0.0')
+    resposta = auth_controller.validar_token_senha('SISTEMA',token)
     assert resposta == True
 
 def test_deve_retornar_usuario_token_invalido():
     if not isconnected:
         pytest.skip("Depende de conexão de rede e banco") 
-    token = auth_dto_data_base.gera_token_recupera_senha('BRUNO', '192.168.0.0')
+    token = auth_dto_data_base.gera_token_recupera_senha('SISTEMA', '192.168.0.0')
     resposta = auth_controller.validar_token_senha('LUIZ.FIORINDI',token)
     assert resposta == False
 
 def test_deve_retornar_token_invalido():
     if not isconnected:
         pytest.skip("Depende de conexão de rede e banco") 
-    resposta = auth_controller.validar_token_senha('BRUNO','123456')
+    resposta = auth_controller.validar_token_senha('SISTEMA','123456')
     assert resposta == False
+

@@ -1,5 +1,7 @@
 import requests # type: ignore
 import pytest
+from src.domain.auth.auth_dto_database import AuthDTODataBase
+from src.infra.database.pyodbc_connection import PyodbcConnection
 
 
 @pytest.fixture(scope="module")
@@ -10,6 +12,8 @@ def inicial():
     ALTERA_SENHA_URL = BASE_URL + "/altera_senha"
     USUARIO_ACESSOS_URL = BASE_URL + "/usuario_acessos"
     RECUPERA_SENHA_URL = BASE_URL +  "/recupera_senha_token"
+    VALIDA_TOKEN_SENHA_URL = BASE_URL +  "/valida_token_senha"
+
     try:
         requests.get(BASE_URL)
     except:
@@ -21,6 +25,7 @@ def inicial():
         "ALTERA_SENHA_URL": ALTERA_SENHA_URL, 
         "USUARIO_ACESSOS_URL": USUARIO_ACESSOS_URL,
         "RECUPERA_SENHA_URL": RECUPERA_SENHA_URL,
+        "VALIDA_TOKEN_SENHA_URL": VALIDA_TOKEN_SENHA_URL,
     }
 
 def test_deve_fazer_um_login(inicial):
@@ -115,9 +120,26 @@ def test_nao_deve_consultar_os_acessos_de_um_usuario_incorreto(inicial):
     assert res.status_code == 200
     assert data["acessos"] == None
 
-def test_deve_gerar_um_token_de_recuracao_de_senha(inicial):
+def test_deve_gerar_um_token_de_recuperacao_de_senha(inicial):
     URL = inicial['RECUPERA_SENHA_URL']
-    res = requests.post(url=URL, json={"id_usuario": "sistema", "ip": "192.168.0.01"})
+    res = requests.post(url=URL, json={"id_usuario": "SISTEMA", "ip": "192.168.0.01"})
     data = res.json()
     assert res.status_code == 200
     assert data["msg"] == "Token enviado com sucesso"
+
+def test_deve_validar_um_token_de_recuperacao_de_senha(inicial):
+    URL = inicial['VALIDA_TOKEN_SENHA_URL']
+    connection = PyodbcConnection()
+    auth_dto_data_base = AuthDTODataBase(connection)
+    token = auth_dto_data_base.gera_token_recupera_senha('SISTEMA', '192.168.0.0')
+    res = requests.post(url=URL, json={"id_usuario": "SISTEMA", "token": token})
+    data = res.json()
+    assert res.status_code == 200
+    assert data["msg"] == "Token validado"
+
+def test_nao_deve_validar_um_token_de_recuperacao_de_senha(inicial):
+    URL = inicial['VALIDA_TOKEN_SENHA_URL']
+    res = requests.post(url=URL, json={"id_usuario": "SISTEMA", "token": "123456"})
+    data = res.json()
+    assert res.status_code == 400
+    assert data["msg"] == "Token inválido"
