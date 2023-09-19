@@ -6,6 +6,7 @@ from src.domain.assets.environ_variables import EnvironVariables
 
 env_var = EnvironVariables()
 
+
 def test_deve_criar_um_jwt():
     jwt = PyJWTHandle()
     date_now = get_data_atual()
@@ -21,6 +22,7 @@ def test_deve_criar_um_jwt():
     print(access_token)
     assert len(access_token) > 0
 
+
 def test_deve_decodificar_um_jwt():
     jwt = PyJWTHandle()
     encoded_jwt = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczptYXRyaXouYXV0bG9nLmNvbS5iciIsImF1ZCI6IkF1dGxvZyBFUlAiLCJpYXQiOjE2ODUwMjM1OTguNDY0NDI5LCJleHAiOjE2ODUwMjM2NTguNDY0NDI5LCJzdWIiOiJ1c3VhcmlvLnRlc3RlIn0.IoZkrbH2zuio93qcIDGK_0hx1Zldx3b9wuu5_a14mBM"
@@ -33,13 +35,14 @@ def test_deve_decodificar_um_jwt():
     assert decoded_jwt["aud"] == "Autlog ERP"
     assert decoded_jwt["sub"] == "usuario.teste"
 
+
 def test_deve_validar_um_jwt_com_criptografia_privada():
     jwt = PyJWTHandle()
     date_now = get_data_atual()
     date_exp = date_now + timedelta(minutes=120)
     private_key = env_var.private_key
     public_key = env_var.public_key
-    
+
     payload = {
         "iss": "https:matriz.autlog.com.br",
         "aud": "Autlog ERP",
@@ -53,6 +56,7 @@ def test_deve_validar_um_jwt_com_criptografia_privada():
     assert decoded_jwt["aud"] == "Autlog ERP"
     assert decoded_jwt["sub"] == "usuario.teste"
 
+
 def test_deve_validar_um_jwt_com_criptografia_privada_usando_jwt_generator():
     jwt = PyJWTHandle()
     jwt_generator = JWTGenerator(jwt)
@@ -61,6 +65,6 @@ def test_deve_validar_um_jwt_com_criptografia_privada_usando_jwt_generator():
     decoded_refresh_token = jwt.decode(refresh_token, env_var.public_key, env_var.crypto_algorithm, options={"audience": env_var.audience})
     decoded_access_token = jwt.decode(access_token, env_var.public_key, env_var.crypto_algorithm, options={"audience": env_var.audience})
     assert decoded_access_token.get("sub") == "sub_teste"
-    assert decoded_access_token.get("refresh") == None
+    assert decoded_access_token.get("refresh") is None
     assert decoded_refresh_token.get("sub") == "sub_teste"
-    assert decoded_refresh_token.get("refresh") == True 
+    assert decoded_refresh_token.get("refresh") is True

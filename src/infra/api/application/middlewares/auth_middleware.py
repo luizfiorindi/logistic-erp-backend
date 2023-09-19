@@ -3,6 +3,7 @@ from src.infra.api.tools.jwt_generator import JWTGenerator
 from src.infra.api.tools.jwt_interface import JWTInterface
 from typing import Callable
 
+
 class AuthMiddleware:
     def __init__(self, jwt: JWTInterface, auth_controller: AuthController) -> None:
         self.jwt = jwt
@@ -12,7 +13,7 @@ class AuthMiddleware:
     def valida_acesso(self, req: dict, authorization, ip, callback: Callable):
         try:
             token = authorization.token
-        except:
+        except Exception:
             return {"msg": "'Authorization:Bearer token' não informado."}, 400
         decoded_token = self.jwt_generator.validate_token(token)
         if decoded_token is None:

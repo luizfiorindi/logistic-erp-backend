@@ -7,7 +7,7 @@ class UsuarioDTOMemory(UsuarioDTO):
         self.lista_usuarios = lista_usuarios
         super().__init__()
 
-    def get_usuario(self, id_usuario: str) -> Usuario| None:
+    def get_usuario(self, id_usuario: str) -> Usuario | None:
         for us in self.lista_usuarios:
             if us.id == id_usuario:
                 return us
@@ -15,10 +15,10 @@ class UsuarioDTOMemory(UsuarioDTO):
 
     def set_usuario(self, usuario: Usuario, id_usuario_admin: str) -> bool | str:
         if self.get_usuario(usuario.id) is not None:
-                return "Usuário já existe"
+            return "Usuário já existe"
         self.lista_usuarios.append(usuario)
         return True
-    
+
     def delete_usuario(self, id_usuario: str) -> bool | str:
         us = self.get_usuario(id_usuario)
         if us is not None:
@@ -42,7 +42,7 @@ class UsuarioDTOMemory(UsuarioDTO):
             self.lista_usuarios.append(us)
             return True
         return "Usuário não encontrado"
-    
+
     def update_senha(self, id_usuario: str, nova_senha: str) -> bool | str:
         usuario = self.get_usuario(id_usuario)
         if usuario is None:

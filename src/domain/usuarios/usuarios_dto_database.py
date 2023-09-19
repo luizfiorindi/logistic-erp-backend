@@ -16,17 +16,17 @@ class UsuarioDTODataBase(UsuarioDTO):
             return None
         for row in rows:
             usuario = Usuario(
-                id= row.codigo_us,
-                nome= row.nome_us, 
-                email= row.email_us, 
-                altera_senha= True if row.cALTERA_SENHA_US == "1" else False,
-                ponto_padrao= row.nCOD_PONTO_PADRAO_US,
-                ativo= True if row.cAtivo == "1" else False,
-                separador= True if row.cSEPARADOR == "1" else False,
-                conferente= True if row.cCONFERENTE == "1" else False,
-                data_altera_senha= row.dALTERACAO_SENHA_US
+                id=row.codigo_us,
+                nome=row.nome_us,
+                email=row.email_us,
+                altera_senha=True if row.cALTERA_SENHA_US == "1" else False,
+                ponto_padrao=row.nCOD_PONTO_PADRAO_US,
+                ativo=True if row.cAtivo == "1" else False,
+                separador=True if row.cSEPARADOR == "1" else False,
+                conferente=True if row.cCONFERENTE == "1" else False,
+                data_altera_senha=row.dALTERACAO_SENHA_US
             )
-        return usuario    
+        return usuario
 
     def set_usuario(self, usuario: Usuario, id_usuario_admin: str) -> bool | str:
         sql = """insert into usuarios ( codigo_us
@@ -64,19 +64,19 @@ class UsuarioDTODataBase(UsuarioDTO):
             return "Usuário não pode ser salvo"
         if usuario.senha != "":
             senha_alterada = self.update_senha(usuario.id, usuario.senha)
-            if not senha_alterada == True:
+            if senha_alterada is not True:
                 return senha_alterada
         return retorno
-    
+
     def delete_usuario(self, id_usuario: str) -> bool | str:
         sql = "delete from usuarios where codigo_us = ?"
         params = [id_usuario]
         if not self.connection.execute(sql, params):
             return "Usuário não pode ser excluído"
         return True
-    
+
     def update_usuario(self, usuario: Usuario, id_usuario_admin: str) -> bool | str:
-        sql = """update usuarios 
+        sql = """update usuarios
                     set nome_us = ?
                       , email_us = ?
                       , cAtivo = ?
@@ -126,14 +126,14 @@ class UsuarioDTODataBase(UsuarioDTO):
             return None
         for row in rows:
             usuarios.append(Usuario(
-                id= row.codigo_us,
-                nome= row.nome_us, 
-                email= row.email_us, 
-                altera_senha= True if row.cALTERA_SENHA_US == "1" else False,
-                ponto_padrao= row.nCOD_PONTO_PADRAO_US,
-                ativo= True if row.cAtivo == "1" else False,
-                separador= True if row.cSEPARADOR == "1" else False,
-                conferente= True if row.cCONFERENTE == "1" else False,
-                data_altera_senha= row.dALTERACAO_SENHA_US
+                id=row.codigo_us,
+                nome=row.nome_us,
+                email=row.email_us,
+                altera_senha=True if row.cALTERA_SENHA_US == "1" else False,
+                ponto_padrao=row.nCOD_PONTO_PADRAO_US,
+                ativo=True if row.cAtivo == "1" else False,
+                separador=True if row.cSEPARADOR == "1" else False,
+                conferente=True if row.cCONFERENTE == "1" else False,
+                data_altera_senha=row.dALTERACAO_SENHA_US
             ))
         return usuarios

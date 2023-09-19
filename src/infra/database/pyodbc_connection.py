@@ -1,8 +1,7 @@
 from src.infra.database.database_connection import Connection
 from src.domain.assets.environ_variables import EnvironVariables
 from src.domain.assets.log_config import LOGConfig
-import pyodbc # type: ignore
-import logging
+import pyodbc  # type: ignore
 
 
 class PyodbcConnection(Connection):
@@ -23,7 +22,7 @@ class PyodbcConnection(Connection):
             cursor.execute(statement, params)
             row = cursor.fetchall()
             return row
-        
+
     def execute(self, statement: str, params: list) -> bool:
         try:
             cursor = self.conn.cursor()
