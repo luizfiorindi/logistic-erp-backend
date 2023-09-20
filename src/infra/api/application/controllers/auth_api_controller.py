@@ -10,7 +10,7 @@ class AuthAPIController:
         self.jwt = jwt
         self.jwt_generator = JWTGenerator(self.jwt)
         self.env_var = EnvironVariables()
-                
+
     def login(self, req: dict, **_):
         id_usuario = req.get("id_usuario")
         senha = req.get("senha")
@@ -32,7 +32,7 @@ class AuthAPIController:
             "refresh_token": refresh_token,
             "msg": ""
         }
-    
+
     def atualiza_token(self, authorization, **_):
         try:
             token = authorization.token
@@ -47,7 +47,7 @@ class AuthAPIController:
             "access_token": access_token,
             "refresh_token": refresh_token
         }
-    
+
     def alterar_senha(self, req: dict, **_):
         id_usuario = req.get("id_usuario")
         senha = req.get("senha")
@@ -72,7 +72,7 @@ class AuthAPIController:
             return {"msg": "Parâmetros incorretos."}, 415
         acessos = self.auth_controller.usuario_acessos(id_usuario)
         return {"acessos": acessos}
-    
+
     def recupera_senha_token(self, req: dict, ip, **_):
         id_usuario = req.get("id_usuario")
         if id_usuario is None or ip is None:
