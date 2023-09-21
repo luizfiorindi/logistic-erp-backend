@@ -1,4 +1,5 @@
 from src.domain.auth.auth_controller import AuthController
+from src.infra.api.http.http_request import HttpRequest
 from src.infra.api.tools.jwt_interface import JWTInterface
 from src.domain.assets.environ_variables import EnvironVariables
 from src.infra.api.tools.jwt_generator import JWTGenerator
@@ -7,13 +8,13 @@ from src.infra.api.tools.jwt_generator import JWTGenerator
 class AuthAPIController:
     def __init__(self, auth_controller: AuthController, jwt: JWTInterface) -> None:
         self.auth_controller = auth_controller
-        self.jwt = jwt
-        self.jwt_generator = JWTGenerator(self.jwt)
+        self.jwt_generator = JWTGenerator(jwt)
         self.env_var = EnvironVariables()
 
-    def login(self, req: dict, **_):
-        id_usuario = req.get("id_usuario")
-        senha = req.get("senha")
+    def login(self, http_request:HttpRequest):
+        data:dict = http_request.data
+        id_usuario = data.get("id_usuario")
+        senha = data.get("senha")
         if id_usuario is None or senha is None:
             return {"msg": "Parâmetros incorretos"}, 415
         valida_login = self.auth_controller.login(id_usuario, senha)
@@ -24,8 +25,11 @@ class AuthAPIController:
                 "refresh_token": None,
                 "msg": valida_login
             }, 401
-        access_token = self.jwt_generator.create_access_token(str(id_usuario).upper())
-        refresh_token = self.jwt_generator.create_refresh_token(str(id_usuario).upper())
+        
+        sub = str(id_usuario).upper()
+        access_token = self.jwt_generator.create_access_token(sub)
+        refresh_token = self.jwt_generator.create_refresh_token(sub)
+        
         return {
             "acesso": True,
             "access_token": access_token,
@@ -33,7 +37,8 @@ class AuthAPIController:
             "msg": ""
         }
 
-    def atualiza_token(self, authorization, **_):
+    def atualiza_token(self, http_request:HttpRequest):
+        authorization = http_request.authorization
         try:
             token = authorization.token
         except Exception:
@@ -48,10 +53,11 @@ class AuthAPIController:
             "refresh_token": refresh_token
         }
 
-    def alterar_senha(self, req: dict, **_):
-        id_usuario = req.get("id_usuario")
-        senha = req.get("senha")
-        nova_senha = req.get("nova_senha")
+    def alterar_senha(self, http_request:HttpRequest):
+        data:dict = http_request.data
+        id_usuario = data.get("id_usuario")
+        senha = data.get("senha")
+        nova_senha = data.get("nova_senha")
         if id_usuario is None or senha is None or nova_senha is None:
             return {"msg": "Parâmetros incorretos."}, 415
         retorno = self.auth_controller.alterar_senha(id_usuario, senha,
@@ -66,15 +72,18 @@ class AuthAPIController:
             "status": True
         }
 
-    def usuario_acessos(self, req: dict, **_):
-        id_usuario = req.get("id_usuario")
+    def usuario_acessos(self, http_request:HttpRequest):
+        data:dict = http_request.data
+        id_usuario = data.get("id_usuario")
         if id_usuario is None:
             return {"msg": "Parâmetros incorretos."}, 415
         acessos = self.auth_controller.usuario_acessos(id_usuario)
         return {"acessos": acessos}
 
-    def recupera_senha_token(self, req: dict, ip, **_):
-        id_usuario = req.get("id_usuario")
+    def recupera_senha_token(self, http_request:HttpRequest):
+        data:dict = http_request.data
+        ip = http_request.ip
+        id_usuario = data.get("id_usuario")
         if id_usuario is None or ip is None:
             return {"msg": "Parâmetros incorretos."}, 415
         token_enviado = self.auth_controller.recuperar_senha(id_usuario, ip)
@@ -82,9 +91,10 @@ class AuthAPIController:
             return {"msg": token_enviado}, 400
         return {"msg": "Token enviado com sucesso"}
 
-    def valida_token_senha(self, req: dict, authorization):
-        id_usuario = req.get("id_usuario")
-        token = req.get("token")
+    def valida_token_senha(self, http_request:HttpRequest):
+        data:dict = http_request.data
+        id_usuario = data.get("id_usuario")
+        token = data.get("token")
         if id_usuario is None or token is None:
             return {"msg": "Parâmetros incorretos."}, 415
         validado = self.auth_controller.validar_token_senha(id_usuario, token)

@@ -1,9 +1,7 @@
 import os
 from dotenv import load_dotenv
 
-
-load_dotenv()
-
+load_dotenv(override=True)
 
 class EnvironVariables():
     def __init__(self) -> None:
@@ -44,23 +42,23 @@ class EnvironVariables():
 
     @property
     def timezone(self):
-        return self._timezone
+        return '' if self._timezone is None else self._timezone
 
     @property
     def public_key(self):
-        return self._public_key
+        return '' if self._public_key is None else self._public_key
 
     @property
     def private_key(self):
-        return self._private_key
-
+        return '' if self._private_key is None else self._private_key
+        
     @property
     def access_token_exp_minutes(self):
-        return self._access_token_exp_minutes
+        return 0 if self._access_token_exp_minutes is None else float(self._access_token_exp_minutes)
 
     @property
     def refresh_token_exp_minutes(self):
-        return self._refresh_token_exp_minutes
+        return 0 if self._refresh_token_exp_minutes is None else float(self._refresh_token_exp_minutes)
 
     @property
     def base_url(self):
@@ -72,8 +70,8 @@ class EnvironVariables():
 
     @property
     def crypto_algorithm(self):
-        return self._crypto_algorithm
+        return '' if self._crypto_algorithm is None else self._crypto_algorithm
 
     @property
     def base_path_log(self):
-        return self._base_path_log
+        return '' if self._base_path_log is None else self._base_path_log

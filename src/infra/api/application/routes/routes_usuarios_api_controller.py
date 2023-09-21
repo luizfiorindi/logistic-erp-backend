@@ -26,7 +26,7 @@ class RoutesUsuariosAPIController:
         self.http_server.on(
             "POST",
             "/usuarios/salvar",
-            lambda req, authorization, ip: callback(req=req, authorization=authorization, ip=ip, callback=self.usuarios_api_controller.salvar)
+            lambda http_request: callback(http_request=http_request, callback=self.usuarios_api_controller.salvar)
         )
 
     def excluir(self) -> None:
@@ -34,7 +34,7 @@ class RoutesUsuariosAPIController:
         self.http_server.on(
              "POST",
              "/usuarios/excluir",
-             lambda req, authorization, ip: callback(req=req, authorization=authorization, ip=ip, callback=self.usuarios_api_controller.excluir)
+             lambda http_request: callback(http_request=http_request, callback=self.usuarios_api_controller.excluir)
         )
 
     def consultar(self) -> None:
@@ -42,7 +42,7 @@ class RoutesUsuariosAPIController:
         self.http_server.on(
             "POST",
             "/usuarios/consultar",
-            lambda req, authorization, ip: callback(req=req, authorization=authorization, ip=ip, callback=self.usuarios_api_controller.consultar)
+            lambda http_request: callback(http_request=http_request, callback=self.usuarios_api_controller.consultar)
         )
 
     def alterar(self) -> None:
@@ -50,7 +50,7 @@ class RoutesUsuariosAPIController:
         self.http_server.on(
             "POST",
             "/usuarios/alterar",
-            lambda req, authorization, ip: callback(req=req, authorization=authorization, ip=ip, callback=self.usuarios_api_controller.alterar)
+            lambda http_request: callback(http_request=http_request, callback=self.usuarios_api_controller.alterar)
         )
 
     def alterar_senha(self) -> None:
@@ -58,7 +58,7 @@ class RoutesUsuariosAPIController:
         self.http_server.on(
             "POST",
             "/usuarios/alterar_senha",
-            lambda req, authorization, ip: callback(req=req, authorization=authorization, ip=ip, callback=self.usuarios_api_controller.altera_senha)
+            lambda http_request: callback(http_request=http_request, callback=self.usuarios_api_controller.altera_senha)
         )
 
     def consultar_usuarios(self) -> None:
@@ -66,5 +66,5 @@ class RoutesUsuariosAPIController:
         self.http_server.on(
             "POST",
             "/usuarios/consultar_varios",
-            lambda req, authorization, ip: callback(req=req, authorization=authorization, ip=ip, callback=self.usuarios_api_controller.consultar_usuarios)
+            lambda http_request: callback(http_request=http_request, callback=self.usuarios_api_controller.consultar_usuarios)
         )

@@ -11,7 +11,7 @@ class JWTGenerator():
         
     def create_access_token(self, sub: str) -> str:
         date_now = get_data_atual()
-        date_exp = date_now + timedelta(minutes=int(self.env_var.access_token_exp_minutes))
+        date_exp = date_now + timedelta(minutes=self.env_var.access_token_exp_minutes)
         payload = {
             "iss": self.env_var.base_url,
             "aud": self.env_var.audience,
@@ -19,11 +19,13 @@ class JWTGenerator():
             "exp": date_exp.timestamp(),
             "sub": sub
         }
-        return self.jwt.encode(payload, self.env_var.private_key, self.env_var.crypto_algorithm)
+        private_key = self.env_var.private_key
+        return self.jwt.encode(payload, private_key, self.env_var.crypto_algorithm)
+        
 
     def create_refresh_token(self, sub: str) -> str:
         date_now = get_data_atual()
-        date_exp = date_now + timedelta(minutes=int(self.env_var.refresh_token_exp_minutes))
+        date_exp = date_now + timedelta(minutes=self.env_var.refresh_token_exp_minutes)
         payload = {
             "iss": self.env_var.base_url,
             "aud": self.env_var.audience,
@@ -32,7 +34,9 @@ class JWTGenerator():
             "sub": sub,
             "refresh": True
         }
-        return self.jwt.encode(payload, self.env_var.private_key, self.env_var.crypto_algorithm)
+        private_key = self.env_var.private_key
+        return self.jwt.encode(payload, private_key, self.env_var.crypto_algorithm)
+    
     
     def validate_token(self, token: str) -> dict | None:
         try:

@@ -2,6 +2,7 @@ from src.domain.auth.auth_controller import AuthController
 from src.domain.usuarios.usuarios import Usuario
 from src.domain.usuarios.usuarios_controller import UsuarioController
 from src.infra.api.application.acessos.usuarios_api_acessos import UsuarioAPIAcessos
+from src.infra.api.http.http_request import HttpRequest
 
 
 class UsuariosAPIController:
@@ -9,30 +10,32 @@ class UsuariosAPIController:
         self.usuario_controller = usuario_controller
         self.usuario_acessos = UsuarioAPIAcessos(auth_controller)
 
-    def salvar(self, req: dict, **_):
-        if self.usuario_acessos.salvar(req["id_sub"]) is False:
+    def salvar(self, http_request:HttpRequest):
+        data:dict = http_request.data
+        if self.usuario_acessos.salvar(data["id_sub"]) is False:
             return {"msg": "Acesso não autorizado"}, 403
-        id = req.get("id")
-        nome = req.get("nome")
-        email = req.get("email")
-        senha = str(req.get("senha")) if req.get("senha") else ""
-        altera_senha = bool(req.get("altera_senha")) if req.get("altera_senha") is not None else True
-        ponto_padrao = req.get("ponto_padrao")
-        ativo = bool(req.get("ativo")) if req.get("ativo") is not None else True
-        separador = bool(req.get("separador")) if req.get("separador") else False
-        conferente = bool(req.get("conferente")) if req.get("conferente") else False
+        id = data.get("id")
+        nome = data.get("nome")
+        email = data.get("email")
+        senha = str(data.get("senha")) if data.get("senha") else ""
+        altera_senha = bool(data.get("altera_senha")) if data.get("altera_senha") is not None else True
+        ponto_padrao = data.get("ponto_padrao")
+        ativo = bool(data.get("ativo")) if data.get("ativo") is not None else True
+        separador = bool(data.get("separador")) if data.get("separador") else False
+        conferente = bool(data.get("conferente")) if data.get("conferente") else False
         if not id or not nome or not email:
             return {"msg": "Parâmetros incorretos"}, 415
         novo_usuario = Usuario(id, nome, email, senha, altera_senha, ponto_padrao, ativo, separador, conferente)
-        retorno = self.usuario_controller.salvar(novo_usuario, req["id_sub"])
+        retorno = self.usuario_controller.salvar(novo_usuario, data["id_sub"])
         if retorno is not True:
             return {"msg": retorno, "status": False}
         return {"msg": "Usuário salvo com sucesso", "status": True}
 
-    def consultar(self, req: dict, **_):
-        if self.usuario_acessos.consultar(req["id_sub"]) is False:
+    def consultar(self, http_request:HttpRequest):
+        data:dict = http_request.data
+        if self.usuario_acessos.consultar(data["id_sub"]) is False:
             return {"msg": "Acesso não autorizado"}, 403
-        id_usuario = req.get("id_usuario")
+        id_usuario = data.get("id_usuario")
         if not id_usuario:
             return {"msg": "Parâmetros incorretos"}, 415
         retorno = self.usuario_controller.consultar(id_usuario)
@@ -53,10 +56,11 @@ class UsuariosAPIController:
             }
         }
 
-    def excluir(self, req: dict, **_):
-        if self.usuario_acessos.excluir(req["id_sub"]) is False:
+    def excluir(self, http_request:HttpRequest):
+        data:dict = http_request.data
+        if self.usuario_acessos.excluir(data["id_sub"]) is False:
             return {"msg": "Acesso não autorizado"}, 403
-        id_usuario = req.get("id_usuario")
+        id_usuario = data.get("id_usuario")
         if not id_usuario:
             return {"msg": "Parâmetros incorretos"}, 415
         retorno = self.usuario_controller.excluir(id_usuario)
@@ -64,17 +68,18 @@ class UsuariosAPIController:
             return {"msg": retorno, "status": False}
         return {"msg": "Usuário excluído com sucesso", "status": True}
     
-    def alterar(self, req: dict, **_):
-        if self.usuario_acessos.alterar(req["id_sub"]) is False:
+    def alterar(self, http_request:HttpRequest):
+        data:dict = http_request.data
+        if self.usuario_acessos.alterar(data["id_sub"]) is False:
             return {"msg": "Acesso não autorizado"}, 403
-        id = req.get("id")
-        nome = req.get("nome")
-        email = req.get("email")
-        altera_senha = req.get("altera_senha")
-        ponto_padrao = req.get("ponto_padrao")
-        ativo = req.get("ativo")
-        separador = req.get("separador")
-        conferente = req.get("conferente")
+        id = data.get("id")
+        nome = data.get("nome")
+        email = data.get("email")
+        altera_senha = data.get("altera_senha")
+        ponto_padrao = data.get("ponto_padrao")
+        ativo = data.get("ativo")
+        separador = data.get("separador")
+        conferente = data.get("conferente")
         if (not id
             or not nome
             or not email
@@ -85,16 +90,17 @@ class UsuariosAPIController:
             ):
             return {"msg": "Parâmetros incorretos"}, 415
         usuario_alterar = Usuario(id, nome, email, "", altera_senha, ponto_padrao, ativo, separador, conferente)
-        retorno = self.usuario_controller.alterar(usuario_alterar, req["id_sub"])
+        retorno = self.usuario_controller.alterar(usuario_alterar, data["id_sub"])
         if retorno is not True:
             return {"msg": retorno, "status": False}
         return {"msg": "Usuário alterado com sucesso", "status": True}
 
-    def altera_senha(self, req: dict, **_):
-        if self.usuario_acessos.alterar_senha(req["id_sub"]) is False:
+    def altera_senha(self, http_request:HttpRequest):
+        data:dict = http_request.data
+        if self.usuario_acessos.alterar_senha(data["id_sub"]) is False:
             return {"msg": "Acesso não autorizado"}, 403
-        id_usuario = req.get("id_usuario")
-        nova_senha = req.get("nova_senha")
+        id_usuario = data.get("id_usuario")
+        nova_senha = data.get("nova_senha")
         if not id_usuario or not nova_senha:
             return {"msg": "Parâmetros incorretos"}, 415
         retorno = self.usuario_controller.altera_senha(id_usuario, nova_senha)
@@ -102,8 +108,9 @@ class UsuariosAPIController:
             return {"msg": retorno, "status": False}
         return {"msg": "Senha alterada com sucesso", "status": True}
 
-    def consultar_usuarios(self, req: dict, **_):
-        if self.usuario_acessos.consultar(req["id_sub"]) is False:
+    def consultar_usuarios(self, http_request:HttpRequest):
+        data:dict = http_request.data
+        if self.usuario_acessos.consultar(data["id_sub"]) is False:
             return {"msg": "Acesso não autorizado"}, 403
         retorno = self.usuario_controller.consultar_usuarios()
         if retorno is None:

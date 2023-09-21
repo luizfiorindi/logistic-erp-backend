@@ -31,6 +31,7 @@ def test_deve_decodificar_um_jwt():
         "verify_exp": None
     }
     decoded_jwt = jwt.decode(encoded_jwt, "my_secret", "HS256", options)
+    assert decoded_jwt is not None
     assert decoded_jwt["iss"] == "https:matriz.autlog.com.br"
     assert decoded_jwt["aud"] == "Autlog ERP"
     assert decoded_jwt["sub"] == "usuario.teste"
@@ -52,6 +53,7 @@ def test_deve_validar_um_jwt_com_criptografia_privada():
     }
     encoded_jwt = jwt.encode(payload, private_key, "RS256")
     decoded_jwt = jwt.decode(encoded_jwt, public_key, "RS256", options={"audience": "Autlog ERP"})
+    assert decoded_jwt is not None
     assert decoded_jwt["iss"] == "https:matriz.autlog.com.br"
     assert decoded_jwt["aud"] == "Autlog ERP"
     assert decoded_jwt["sub"] == "usuario.teste"
@@ -60,11 +62,13 @@ def test_deve_validar_um_jwt_com_criptografia_privada():
 def test_deve_validar_um_jwt_com_criptografia_privada_usando_jwt_generator():
     jwt = PyJWTHandle()
     jwt_generator = JWTGenerator(jwt)
-    access_token = jwt_generator.create_access_token("sub_teste")
-    refresh_token = jwt_generator.create_refresh_token("sub_teste")
+    access_token = jwt_generator.create_access_token("SISTEMA")
+    refresh_token = jwt_generator.create_refresh_token("SISTEMA")
     decoded_refresh_token = jwt.decode(refresh_token, env_var.public_key, env_var.crypto_algorithm, options={"audience": env_var.audience})
     decoded_access_token = jwt.decode(access_token, env_var.public_key, env_var.crypto_algorithm, options={"audience": env_var.audience})
-    assert decoded_access_token.get("sub") == "sub_teste"
+    assert decoded_access_token is not None
+    assert decoded_refresh_token is not None
+    assert decoded_access_token.get("sub") == "SISTEMA"
     assert decoded_access_token.get("refresh") is None
-    assert decoded_refresh_token.get("sub") == "sub_teste"
+    assert decoded_refresh_token.get("sub") == "SISTEMA"
     assert decoded_refresh_token.get("refresh") is True

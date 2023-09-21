@@ -1,4 +1,5 @@
 from src.domain.auth.auth_controller import AuthController
+from src.infra.api.http.http_request import HttpRequest
 from src.infra.api.tools.jwt_generator import JWTGenerator
 from src.infra.api.tools.jwt_interface import JWTInterface
 from typing import Callable
@@ -10,7 +11,9 @@ class AuthMiddleware:
         self.jwt_generator = JWTGenerator(self.jwt)
         self.auth_controller = auth_controller
 
-    def valida_acesso(self, req: dict, authorization, ip, callback: Callable):
+    def valida_acesso(self, http_request:HttpRequest, callback: Callable):
+        authorization = http_request.authorization
+        data:dict = http_request.data
         try:
             token = authorization.token
         except Exception:
@@ -20,5 +23,5 @@ class AuthMiddleware:
             return {"msg": "Acesso não autorizado."}, 401
         if self.auth_controller.usuario_acessos(decoded_token["sub"]) is None:
             return {"msg": "Acesso não autorizado."}, 401
-        req["id_sub"] = decoded_token["sub"]
-        return callback(req=req, authorization=authorization, ip=ip)
+        data["id_sub"] = decoded_token["sub"]
+        return callback(http_request=http_request)
