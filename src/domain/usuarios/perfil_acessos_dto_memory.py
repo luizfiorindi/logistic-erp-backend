@@ -23,7 +23,8 @@ class PerfilAcessoDTOMemory(PerfilAcessoDTO):
         return None
 
     def update_perfil(self, perfil: PerfilAcesso, id_usuario_admin: str) -> bool | str:
-        perfil_atual = self.get_perfil(perfil.id)
+        id = 0 if perfil.id is None else perfil.id
+        perfil_atual = self.get_perfil(id)
         if perfil_atual is None:
             return "Perfil não econtrado"
         self.lista_perfil.remove(perfil_atual)
