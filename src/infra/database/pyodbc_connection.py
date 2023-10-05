@@ -18,6 +18,7 @@ class PyodbcConnection(Connection):
         super().__init__()
 
     def query(self, statement: str, params: list):
+        
         with self.conn.cursor() as cursor:
             cursor.execute(statement, params)
             row = cursor.fetchall()
@@ -27,12 +28,14 @@ class PyodbcConnection(Connection):
         try:
             cursor = self.conn.cursor()
             cursor.execute(statement, params)
-            cursor.commit()
+            self.conn.commit()
         except Exception as e:
-            cursor.rollback()
+            self.conn.rollback()
             self.log.error(f"Execute Erro: {e}")
             return False
         return True
 
     def close(self) -> None:
         self.conn.close()
+
+
