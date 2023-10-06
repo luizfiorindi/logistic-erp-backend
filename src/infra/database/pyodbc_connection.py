@@ -14,28 +14,23 @@ class PyodbcConnection(Connection):
         pwd = env_var.pwd
         self.log = LOGConfig().get_log(__name__)
         self.str_conn = f"DRIVER={driver};SERVER={server};DATABASE={data_base};UID={uid};PWD={pwd}"
-        self.conn = pyodbc.connect(self.str_conn, timeout=2)
         super().__init__()
 
     def query(self, statement: str, params: list):
-        
-        with self.conn.cursor() as cursor:
-            cursor.execute(statement, params)
-            row = cursor.fetchall()
-            return row
-
+        with pyodbc.connect(self.str_conn, timeout=2) as conn:
+            cursor = conn.cursor()
+            return cursor.execute(statement, params).fetchall()
+       
     def execute(self, statement: str, params: list) -> bool:
+        conn = pyodbc.connect(self.str_conn, timeout=2)
         try:
-            cursor = self.conn.cursor()
+            cursor = conn.cursor()
             cursor.execute(statement, params)
-            self.conn.commit()
+            conn.commit()
+            conn.close()
         except Exception as e:
-            self.conn.rollback()
+            conn.rollback()
+            conn.close()
             self.log.error(f"Execute Erro: {e}")
             return False
         return True
-
-    def close(self) -> None:
-        self.conn.close()
-
-
