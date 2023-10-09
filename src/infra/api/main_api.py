@@ -4,14 +4,18 @@ from src.domain.auth.auth_controller import AuthController
 from src.domain.auth.auth_dto_database import AuthDTODataBase
 from src.domain.usuarios.perfil_acessos_controller import PerfilAcessoController
 from src.domain.usuarios.perfil_acessos_dto_database import PerfilAcessoDTODataBase
+from src.domain.usuarios.perfil_usuarios_controller import PerfilUsuarioController
+from src.domain.usuarios.perfil_usuarios_dto_data_base import PerfilUsuarioDTODataBase
 from src.domain.usuarios.usuarios_controller import UsuarioController
 from src.domain.usuarios.usuarios_dto_database import UsuarioDTODataBase
 from src.infra.api.application.controllers.auth_api_controller import AuthAPIController
 from src.infra.api.application.controllers.perfil_acessos_api_controller import PerfilAcessosAPIController
+from src.infra.api.application.controllers.perfil_usuario_api_controller import PerfilUsuarioAPIController
 from src.infra.api.application.middlewares.auth_middleware import AuthMiddleware
 from src.infra.api.application.routes.routes_auth_api_controller import RoutesAuthAPIController
 from src.infra.api.application.controllers.usuarios_api_controller import UsuariosAPIController
 from src.infra.api.application.routes.routes_perfil_acessos_api_controller import RoutesPerfilAcessosAPIController
+from src.infra.api.application.routes.routes_perfil_usuario_api_controller import RoutesPerfilUsuarioAPIController
 from src.infra.api.application.routes.routes_usuarios_api_controller import RoutesUsuariosAPIController
 from src.infra.api.http.flask_http_server import FlaskHttpServer
 from src.infra.api.tools.pyjwt_handle import PyJWTHandle
@@ -32,9 +36,13 @@ usuarios_api_controller = UsuariosAPIController(usuario_controller, auth_control
 perfil_acessos_dto = PerfilAcessoDTODataBase(connection)
 perfil_acessos_controller = PerfilAcessoController(perfil_acessos_dto)
 perfil_acessos_api_controller = PerfilAcessosAPIController(perfil_acessos_controller, auth_controller)
+perfil_usuario_dto = PerfilUsuarioDTODataBase(connection)
+perfil_usuario_controller = PerfilUsuarioController(perfil_usuario_dto)
+perfil_usuario_api_controller = PerfilUsuarioAPIController(perfil_usuario_controller, auth_controller, perfil_acessos_controller)
 RoutesAuthAPIController(httpserver, auth_api_controller, auth_middleware)
 RoutesUsuariosAPIController(httpserver, auth_middleware, usuarios_api_controller)
 RoutesPerfilAcessosAPIController(httpserver, auth_middleware, perfil_acessos_api_controller)
+RoutesPerfilUsuarioAPIController(httpserver, auth_middleware, perfil_usuario_api_controller)
 
 if __name__ == "__main__":
     httpserver.run()
