@@ -22,7 +22,8 @@ from src.infra.api.tools.pyjwt_handle import PyJWTHandle
 from src.infra.database.pyodbc_connection import PyodbcConnection
 
 env_var = EnvironVariables()
-LOGConfig().set_log(env_var.base_path_log + "logs.log")
+if env_var.environment == "production":
+    LOGConfig().set_log(env_var.base_path_log + "logs.log")
 connection = PyodbcConnection()
 auth_dto_database = AuthDTODataBase(connection)
 usuario_dto_database = UsuarioDTODataBase(connection)

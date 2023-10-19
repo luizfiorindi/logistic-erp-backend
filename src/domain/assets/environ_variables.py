@@ -19,6 +19,7 @@ class EnvironVariables():
         self._audience = os.getenv("AUDIENCE")
         self._crypto_algorithm = os.getenv("CRYPTO_ALGORITHM")
         self._base_path_log = os.getenv("BASE_PATH_LOG")
+        self._environment = os.getenv("ENVIRONMENT")
 
     @property
     def driver(self):
@@ -75,3 +76,7 @@ class EnvironVariables():
     @property
     def base_path_log(self):
         return '' if self._base_path_log is None else self._base_path_log
+    
+    @property
+    def environment(self):
+        return '' if self._environment is None else self._environment
