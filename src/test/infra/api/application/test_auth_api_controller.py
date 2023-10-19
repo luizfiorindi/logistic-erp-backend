@@ -13,6 +13,7 @@ def inicial():
     USUARIO_ACESSOS_URL = BASE_URL + "/usuario_acessos"
     RECUPERA_SENHA_URL = BASE_URL + "/recupera_senha_token"
     VALIDA_TOKEN_SENHA_URL = BASE_URL + "/valida_token_senha"
+    ALTERA_SENHA_TOKEN = BASE_URL + "/altera_senha_token"
 
     try:
         requests.get(BASE_URL)
@@ -26,6 +27,7 @@ def inicial():
         "USUARIO_ACESSOS_URL": USUARIO_ACESSOS_URL,
         "RECUPERA_SENHA_URL": RECUPERA_SENHA_URL,
         "VALIDA_TOKEN_SENHA_URL": VALIDA_TOKEN_SENHA_URL,
+        "ALTERA_SENHA_TOKEN": ALTERA_SENHA_TOKEN,
     }
 
 
@@ -155,3 +157,20 @@ def test_nao_deve_validar_um_token_de_recuperacao_de_senha(inicial):
     data = res.json()
     assert res.status_code == 400
     assert data["msg"] == "Token inválido"
+
+def test_deve_executar_alterar_senha_token_retornar_status_200(inicial):
+    URL = inicial["ALTERA_SENHA_TOKEN"]
+    res = requests.post(url=URL, json={"id_usuario": "SISTEMA2", "nova_senha": "@Autlog555"})
+    requests.post(url=URL, json={"id_usuario": "SISTEMA2", "nova_senha": "@Autlog123"})
+    requests.post(url=URL, json={"id_usuario": "SISTEMA2", "nova_senha": "@Autlog122"})
+    assert res.status_code == 200
+
+def test_deve_executar_alterar_senha_token_retornar_status_400(inicial):
+    URL = inicial["ALTERA_SENHA_TOKEN"]
+    res = requests.post(url=URL, json={"id_usuario": "INVALIDO", "nova_senha": "@Autlog555"})
+    assert res.status_code == 400
+
+def test_deve_executar_alterar_senha_token_retornar_status_415(inicial):
+    URL = inicial["ALTERA_SENHA_TOKEN"]
+    res = requests.post(url=URL, json={"id": "INVALIDO", "senha": "@Autlog555"})
+    assert res.status_code == 415
