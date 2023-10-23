@@ -20,6 +20,11 @@ class EnvironVariables():
         self._crypto_algorithm = os.getenv("CRYPTO_ALGORITHM")
         self._base_path_log = os.getenv("BASE_PATH_LOG")
         self._environment = os.getenv("ENVIRONMENT")
+        self._email_host = os.getenv("EMAIL_HOST")
+        self._email_port = os.getenv("EMAIL_PORT")
+        self._email_password = os.getenv("EMAIL_PASSWORD")
+        self._email_from = os.getenv("EMAIL_FROM")
+        self._email_replyto = os.getenv("EMAIL_REPLYTO")
 
     @property
     def driver(self):
@@ -80,3 +85,23 @@ class EnvironVariables():
     @property
     def environment(self):
         return '' if self._environment is None else self._environment
+    
+    @property
+    def email_host(self):
+        return '' if self._email_host is None else self._email_host
+
+    @property
+    def email_port(self):
+        return 0 if self._email_port is None else int(self._email_port)
+    
+    @property
+    def email_password(self):
+        return '' if self._email_password is None else self._email_password
+    
+    @property
+    def email_from(self):
+        return '' if self._email_from is None else self._email_from
+    
+    @property
+    def email_replyto(self):
+        return '' if self._email_replyto is None else self._email_replyto
