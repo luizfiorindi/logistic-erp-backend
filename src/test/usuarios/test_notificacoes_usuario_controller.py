@@ -10,7 +10,7 @@ class MockNotificacoesUsuarioDTO(NotificacoesUsuarioDTO):
     def consultar_notificacoes_usuario(self, id_usuario: str) -> list[NotificacaoUsuario] | None:
         return None
     
-    def adicionar_notificacao(self, notificacao: NotificacaoUsuario, id_usuario:str) -> bool:
+    def adicionar_notificacao(self, notificacao: NotificacaoUsuario, id_usuario:str, id_usuario_adm:str) -> bool:
         return False
     
     def remover_notificacao(self, notificacao: NotificacaoUsuario) -> bool:
@@ -57,16 +57,16 @@ def test_deve_adicionar_notificacao_para_um_usuario(monkeypatch):
     nu_dto = MockNotificacoesUsuarioDTO()
     nu_controller = NotificacoesUsuarioController(nu_dto)
     notificacao = NotificacaoUsuario(1, "Teste", "Teste")
-    def stub_adicionar_notificacao(notificacao, id_usuario):
+    def stub_adicionar_notificacao(notificacao, id_usuario, id_usuario_adm):
         return True
     monkeypatch.setattr(nu_dto, "adicionar_notificacao", stub_adicionar_notificacao)
-    assert nu_controller.adicionar_notificacao(notificacao, 'usuario')
+    assert nu_controller.adicionar_notificacao(notificacao, 'usuario', 'adm')
 
 def test_nao_deve_adicionar_notificacao_para_um_usuario():
     nu_dto = MockNotificacoesUsuarioDTO()
     nu_controller = NotificacoesUsuarioController(nu_dto)
     notificacao = NotificacaoUsuario(1, "Teste", "Teste")
-    retorno = nu_controller.adicionar_notificacao(notificacao, 'usuario')
+    retorno = nu_controller.adicionar_notificacao(notificacao, 'usuario', 'adm')
     assert isinstance(retorno, str)
 
 def test_nao_deve_adicionar_notificacao_repetida_para_um_usuario(monkeypatch):
@@ -76,11 +76,11 @@ def test_nao_deve_adicionar_notificacao_repetida_para_um_usuario(monkeypatch):
     notificacao2 = NotificacaoUsuario(2, "Teste", "Teste")
     def stub_consultar_notificacoes_usuario(id_usuario):
         return [notificacao, notificacao2]
-    def stub_adicionar_notificacao(notificacao, id_usuario):
+    def stub_adicionar_notificacao(notificacao, id_usuario, id_usuario_adm):
         return True
     monkeypatch.setattr(nu_dto, "consultar_notificacoes_usuario", stub_consultar_notificacoes_usuario)
     monkeypatch.setattr(nu_dto, "adicionar_notificacao", stub_adicionar_notificacao)
-    retorno = nu_controller.adicionar_notificacao(notificacao, 'usuario')
+    retorno = nu_controller.adicionar_notificacao(notificacao, 'usuario', 'adm')
     assert isinstance(retorno, str)
 
 def test_deve_remover_uma_notificacao_de_um_usuario(monkeypatch):
