@@ -19,6 +19,7 @@ class NotificacoesUsuarioController:
         return notificacoes
     
     def adicionar_notificacao(self, notificacao:NotificacaoUsuario, id_usuario:str, id_usuario_adm:str) -> bool | str:
+        id_usuario = id_usuario.upper()
         notificacoes = self.notificacoes_usuario_dto.consultar_notificacoes_usuario(id_usuario)
         if notificacoes is not None:
             for n in notificacoes:
