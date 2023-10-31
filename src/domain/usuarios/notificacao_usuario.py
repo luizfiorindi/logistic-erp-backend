@@ -8,7 +8,7 @@ class NotificacaoUsuario:
         self.__id = id
         self.__nome = nome
         self.__descricao = descricao
-        self.__id_cad_email = id_cad_email
+        self.__id_cad_email = int(id_cad_email) if id_cad_email is not None else None
 
     @property
     def id(self):
