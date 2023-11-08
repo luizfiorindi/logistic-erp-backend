@@ -2,6 +2,7 @@ from src.domain.assets.environ_variables import EnvironVariables
 from src.domain.assets.log_config import LOGConfig
 from src.infra.api.modules.auth_module import AuthModule
 from src.infra.api.modules.core_module import CoreModule
+from src.infra.api.modules.financeiro_module import FinanceiroModule
 from src.infra.api.modules.usuarios_module import UsuariosModule
 
 
@@ -14,6 +15,7 @@ if env_var.environment == "production":
 core_module = CoreModule()
 AuthModule(core_module)
 UsuariosModule(core_module)
+FinanceiroModule(core_module)
 
 
 if __name__ == "__main__":
