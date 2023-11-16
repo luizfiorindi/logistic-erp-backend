@@ -16,3 +16,6 @@ class FlaskHttpServer(HttpServer):
 
     def run(self) -> None:
         self.app.run(debug=True)
+
+    def getServer(self):
+        return self.app
