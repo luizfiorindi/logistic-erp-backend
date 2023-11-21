@@ -1,32 +1,23 @@
 from src.domain.assets.environ_variables import EnvironVariables
 from src.domain.assets.log_config import LOGConfig
-from src.domain.auth.auth_controller import AuthController
-from src.domain.auth.auth_dto_database import AuthDTODataBase
-from src.domain.usuarios.usuarios_controller import UsuarioController
-from src.domain.usuarios.usuarios_dto_database import UsuarioDTODataBase
-from src.infra.api.application.controllers.auth_api_controller import AuthAPIController
-from src.infra.api.application.middlewares.auth_middleware import AuthMiddleware
-from src.infra.api.application.routes.routes_auth_api_controller import RoutesAuthAPIController
-from src.infra.api.application.controllers.usuarios_api_controller import UsuariosAPIController
-from src.infra.api.application.routes.routes_usuarios_api_controller import RoutesUsuariosAPIController
-from src.infra.api.http.flask_http_server import FlaskHttpServer
-from src.infra.api.tools.pyjwt_handle import PyJWTHandle
-from src.infra.database.pyodbc_connection import PyodbcConnection
+from src.infra.api.modules.auth_module import AuthModule
+from src.infra.api.modules.core_module import CoreModule
+from src.infra.api.modules.financeiro_module import FinanceiroModule
+from src.infra.api.modules.usuarios_module import UsuariosModule
 
+
+# environment
 env_var = EnvironVariables()
-LOGConfig().set_log(env_var.base_path_log + "logs.log")
-connection = PyodbcConnection()
-auth_dto_database = AuthDTODataBase(connection)
-usuario_dto_database = UsuarioDTODataBase(connection)
-usuario_controller = UsuarioController(usuario_dto_database)
-auth_controller = AuthController(auth_dto_database, usuario_controller, connection)
-pyjwt_handle = PyJWTHandle()
-httpserver = FlaskHttpServer(__name__)
-auth_api_controller = AuthAPIController(auth_controller, pyjwt_handle)
-auth_middleware = AuthMiddleware(pyjwt_handle, auth_controller)
-usuarios_api_controller = UsuariosAPIController(usuario_controller, auth_controller)
-RoutesAuthAPIController(httpserver, auth_api_controller, auth_middleware)
-RoutesUsuariosAPIController(httpserver, auth_middleware, usuarios_api_controller)
+if env_var.environment == "production":
+    LOGConfig().set_log(env_var.base_path_log + "logs.log")
+
+# modules
+core_module = CoreModule()
+AuthModule(core_module)
+UsuariosModule(core_module)
+FinanceiroModule(core_module)
+
 
 if __name__ == "__main__":
+    httpserver = core_module.get_httpserver
     httpserver.run()

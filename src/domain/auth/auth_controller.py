@@ -1,14 +1,13 @@
-from src.domain.assets.envia_email import EnviaEmail
+from src.domain.assets.email_html import EmailHtml
+from src.domain.assets.email_service import EmailService
 from src.domain.auth.auth_dto import AuthDTO
 from src.domain.usuarios.usuarios_controller import UsuarioController
-from src.infra.database.database_connection import Connection
 
 
 class AuthController:
-    def __init__(self, auth_dto: AuthDTO, usuario_controller: UsuarioController, connection: Connection) -> None:
+    def __init__(self, auth_dto: AuthDTO, usuario_controller: UsuarioController) -> None:
         self.auth_dto = auth_dto
         self.usuario_controller = usuario_controller
-        self.connection = connection
 
     def login(self, id_usuario: str, senha: str) -> bool | str:
         auth_login = self.auth_dto.valida_login(id_usuario, senha)
@@ -29,13 +28,15 @@ class AuthController:
 
         token = self.auth_dto.gera_token_recupera_senha(id_usuario, ip)
         if isinstance(token, str):
-            html = f'Seu token de recuperação de senha é: {token}'
-            EnviaEmail(usuario.email,
-                       None,
-                       'Token de recuperação de Senha',
-                       html,
-                       self.connection).enviar_email()
-            return True
+            body = f"""
+Olá, <b>{usuario.id}</b>!
+<p>Seu token de recuperação de senha é: <b>{token}<b/></P>
+"""         
+            html = EmailHtml()
+            html.body = body
+            email = EmailService()
+            subject = "Token de recuperação de Senha"
+            return email.add_email(usuario.email, html.get_html, subject)
         else:
             return False
 

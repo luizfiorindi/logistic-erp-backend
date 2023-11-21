@@ -8,3 +8,6 @@ class HttpServer(ABC):
 
     @abstractmethod
     def run(self) -> None: ...
+
+    @abstractmethod
+    def getServer(self):...

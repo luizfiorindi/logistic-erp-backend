@@ -101,3 +101,14 @@ class AuthAPIController:
         if validado is False:
             return {"msg": "Token inválido"}, 400
         return {"msg": "Token validado"}
+
+    def altera_senha_token(self, http_request:HttpRequest):
+        data:dict = http_request.data
+        id_usuario = data.get("id_usuario")
+        nova_senha = data.get("nova_senha")
+        if id_usuario is None or nova_senha is None:
+            return {"msg": "Parâmetros incorretos."}, 415
+        retorno = self.auth_controller.alterar_senha_token(id_usuario, nova_senha)
+        if retorno is not True:
+            return {"msg": retorno}, 400
+        return {"msg": "Senha alterada"}
