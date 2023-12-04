@@ -1,6 +1,5 @@
 import pytest
 from src.domain.financeiro.centro_custo.centro_custo import CentroCusto
-from src.domain.financeiro.centro_custo.centro_custo_repository import CentroCustoRepository
 from src.domain.financeiro.centro_custo.centro_custo_repository_database import CentroCustoRepositoryDataBase
 from src.infra.database.pyodbc_connection import PyodbcConnection
 
