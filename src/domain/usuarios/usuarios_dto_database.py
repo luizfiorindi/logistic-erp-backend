@@ -14,7 +14,7 @@ class UsuarioDTODataBase(UsuarioDTO):
         rows = self.connection.query("select * from usuarios where codigo_us = ?", [id_usuario])
         if not rows:
             return None
-        for row in rows:
+        for row in rows: # type:ignore
             usuario = Usuario(
                 id=row.codigo_us,
                 nome=row.nome_us,
@@ -66,6 +66,7 @@ class UsuarioDTODataBase(UsuarioDTO):
             senha_alterada = self.update_senha(usuario.id, usuario.senha)
             if senha_alterada is not True:
                 return senha_alterada
+        self.update_separador_conferente(usuario)
         return retorno
 
     def delete_usuario(self, id_usuario: str) -> bool | str:
@@ -108,13 +109,14 @@ class UsuarioDTODataBase(UsuarioDTO):
         retorno = self.connection.execute(sql, params)
         if not retorno:
             return "Usuário não pode ser salvo"
+        self.update_separador_conferente(usuario)
         return retorno
 
     def update_senha(self, id_usuario: str, nova_senha: str) -> bool | str:
         rows = self.connection.query("SET NOCOUNT on; EXEC PROC_ALTERA_SENHA ?, ?, ?, ?", [id_usuario, "", nova_senha, "1"])
         if not rows:
             return "Dados não processados"
-        for row in rows:
+        for row in rows: # type:ignore
             if row.cACESSO == "0" or row.cALTERADO == "0":
                 return row.cMSG
         return True
@@ -124,7 +126,7 @@ class UsuarioDTODataBase(UsuarioDTO):
         rows = self.connection.query("select * from usuarios order by codigo_us",[])
         if not rows:
             return None
-        for row in rows:
+        for row in rows: # type:ignore
             usuarios.append(Usuario(
                 id=row.codigo_us,
                 nome=row.nome_us,
@@ -137,3 +139,17 @@ class UsuarioDTODataBase(UsuarioDTO):
                 data_altera_senha=row.dALTERACAO_SENHA_US
             ))
         return usuarios
+
+    def update_separador_conferente(self, usuario:Usuario) -> bool | str:
+        statement = "SET NOCOUNT on; EXEC PROC_INSERT_ALTER_SEPARADOR_CONFERENTE ?, ?, ?"
+        sep = usuario.separador if usuario.ativo else False
+        conf = usuario.conferente if usuario.ativo else False
+        params = [sep, conf, usuario.id]
+        rows = self.connection.query(statement, params)
+        if not rows:
+            return 'Dados não processados'
+        msg = rows[0].MSG
+        if msg != "":
+            return msg
+        return True
+        
