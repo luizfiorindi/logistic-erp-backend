@@ -13,7 +13,7 @@ class ALterarPlanoContas:
         output = self.__repository.consultar(plano_contas.id)
         if output is None:
             return "Plano de contas não cadastrado"
-        output = self.__repository.alterar(plano_contas)
-        if not output:
+        output2 = self.__repository.alterar(plano_contas)
+        if not output2:
             return "Erro ao alterar plano de contas"
-        return output
+        return output2

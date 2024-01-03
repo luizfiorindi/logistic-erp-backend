@@ -65,7 +65,7 @@ class CentroCustoRepositoryDataBase(CentroCustoRepository):
                             , cATIVO_CC                            
                          from tb_centro_custo
                         order by cDESC_CC"""
-        params = []
+        params = [] # type: ignore
         rows = self.__connection.query(statement, params)
         if not rows:
             return None

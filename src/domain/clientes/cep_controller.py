@@ -7,9 +7,10 @@ class CepController:
         self.cep_dto = cep_dto
 
 
-def busca_cep(self, cep: str) -> list[Cep]:
-    self.cep = cep
-    self.cep = 
-    return list[Cep]
+# def busca_cep(self, cep: str) -> list[Cep]:
+#    self.cep = cep
+#    self.cep =
+    # return list[Cep]
+#    return []
 # def consulta_cliente(self, ) -> dict:
 #     self.cep = cep

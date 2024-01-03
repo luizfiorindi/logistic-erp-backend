@@ -1,5 +1,5 @@
 import pytest
-import requests
+import requests # type:ignore
 from src.domain.financeiro.plano_contas.plano_contas_repository import PlanoContasRepository
 from src.domain.financeiro.plano_contas.plano_contas_repository_database import PlanoContasRepositoryDataBase
 from src.infra.database.pyodbc_connection import PyodbcConnection

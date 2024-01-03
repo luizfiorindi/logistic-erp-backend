@@ -74,7 +74,7 @@ class PlanoContasRepositoryDataBase(PlanoContasRepository):
                             , cATIVO_PC
                          from tb_plano_contas
                         order by cDESC_PC"""
-        params = []
+        params = [] # type: ignore
         rows = self.__connection.query(statement, params)
         if not rows:
             return None
