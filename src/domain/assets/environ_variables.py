@@ -25,6 +25,8 @@ class EnvironVariables():
         self._email_password = os.getenv("EMAIL_PASSWORD")
         self._email_from = os.getenv("EMAIL_FROM")
         self._email_replyto = os.getenv("EMAIL_REPLYTO")
+        self._storage_path = os.getenv("STORAGE_PATH")
+        self._storage_url = os.getenv("STORAGE_URL")
 
     @property
     def driver(self):
@@ -105,3 +107,11 @@ class EnvironVariables():
     @property
     def email_replyto(self):
         return '' if self._email_replyto is None else self._email_replyto
+    
+    @property
+    def storage_path(self):
+        return '' if self._storage_path is None else self._storage_path
+    
+    @property
+    def storage_url(self):
+        return '' if self._storage_url is None else self._storage_url

@@ -12,7 +12,7 @@ if env_var.environment == "production":
     LOGConfig().set_log(env_var.base_path_log + "logs.log")
 
 # modules
-core_module = CoreModule()
+core_module = CoreModule(env_var)
 AuthModule(core_module)
 UsuariosModule(core_module)
 FinanceiroModule(core_module)

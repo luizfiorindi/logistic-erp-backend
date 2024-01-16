@@ -1,5 +1,6 @@
 from src.infra.api.modules.core_module import CoreModule
 from src.infra.api.modules.financeiro.banco_module import BancoModule
+from src.infra.api.modules.financeiro.caixinha_module import CaixinhaModule
 from src.infra.api.modules.financeiro.categoria_caixinha_module import CategoriaCaixinhaModule
 from src.infra.api.modules.financeiro.centro_custo_module import CentroCustoModule
 from src.infra.api.modules.financeiro.conta_bancaria_module import ContaBancariaModule
@@ -13,3 +14,4 @@ class FinanceiroModule:
         CentroCustoModule(core_module)
         PlanoContasModule(core_module)
         CategoriaCaixinhaModule(core_module)
+        CaixinhaModule(core_module)
