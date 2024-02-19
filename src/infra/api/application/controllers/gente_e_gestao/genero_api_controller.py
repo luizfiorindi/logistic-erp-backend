@@ -68,7 +68,7 @@ class GeneroAPIController:
         payload = {
             "id": output.id,
             "descricao": output.descricao,
-            "ativo": True if output.ativo == "1" else False,
+            "ativo": output.ativo,
         }
         return payload
 
