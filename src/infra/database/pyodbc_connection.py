@@ -17,7 +17,7 @@ class PyodbcConnection(Connection):
         super().__init__()
 
     def query(self, statement: str, params: list):
-        with pyodbc.connect(self.str_conn, timeout=2) as conn:
+        with pyodbc.connect(self.str_conn, timeout=2, autocommit=True) as conn:
             cursor = conn.cursor()
             return cursor.execute(statement, params).fetchall()
        
