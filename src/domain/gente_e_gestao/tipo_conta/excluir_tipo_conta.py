@@ -5,7 +5,7 @@ class ExcluirTipoConta:
     def __init__(self, repository:TipoContaRepository) -> None:
         self.__repository = repository
 
-    def execute(self, id:int):
+    def execute(self, id:int) -> bool | str:
         cons_tipo_conta = self.__repository.consultar(id)
         if cons_tipo_conta is None:
             return "Tipo de conta não cadastrado"
