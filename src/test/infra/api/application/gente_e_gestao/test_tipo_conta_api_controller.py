@@ -1,4 +1,3 @@
-from tkinter import S
 from typing import TypedDict
 import pytest
 import requests # type:ignore
