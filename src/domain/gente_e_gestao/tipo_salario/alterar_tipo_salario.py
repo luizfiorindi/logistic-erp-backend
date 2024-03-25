@@ -10,6 +10,9 @@ class AlterarTipoSalario:
         validado = tipo_salario.valida_descricao()
         if validado is not None:
             return validado
+        cons_ts = self.__repository.consultar(tipo_salario.id)
+        if cons_ts is None:
+            return "Tipo de salário não cadastrado"
         output = self.__repository.alterar(tipo_salario, id_usuario)
         if not output:
             return "Erro ao alterar tipo de salário"

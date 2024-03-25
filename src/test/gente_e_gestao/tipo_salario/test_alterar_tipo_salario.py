@@ -27,7 +27,10 @@ def test_deve_alterar_um_tipo_de_salario(monkeypatch):
     tipo_salario = TipoSalario(1, "teste", True)
     def stub_alterar(tipo_salario, id_usuario):
         return True
+    def stub_consultar(id):
+        return TipoSalario(1, "teste", True)
     monkeypatch.setattr(repository, "alterar", stub_alterar)
+    monkeypatch.setattr(repository, "consultar", stub_consultar)
     assert alterar.execute(tipo_salario, ID_USUARIO) is True
 
 def test_nao_deve_alterar_um_tipo_de_salario_com_dados_invalidos(monkeypatch):
@@ -40,10 +43,24 @@ def test_nao_deve_alterar_um_tipo_de_salario_com_dados_invalidos(monkeypatch):
     output = alterar.execute(tipo_salario, ID_USUARIO)
     assert isinstance(output, str)
 
-def test_nao_deve_alterar_um_tipo_de_salario_para_erro_do_repository():
+def test_nao_deve_alterar_um_tipo_de_salario_para_erro_do_repository(monkeypatch):
     repository = MockTipoSalarioRepository()
     alterar = AlterarTipoSalario(repository)
     tipo_salario = TipoSalario(1, "teste", True)
+    def stub_consultar(id):
+        return TipoSalario(1, "teste", True)
+    monkeypatch.setattr(repository, "consultar", stub_consultar)
     output = alterar.execute(tipo_salario, ID_USUARIO)
     assert isinstance(output, str)
     assert output == "Erro ao alterar tipo de salário"
+
+def test_nao_deve_alterar_um_tipo_de_salario_nao_cadastrado(monkeypatch):
+    repository = MockTipoSalarioRepository()
+    alterar = AlterarTipoSalario(repository)
+    tipo_salario = TipoSalario(1, "teste", True)
+    def stub_alterar(tipo_salario, id_usuario):
+        return True
+    monkeypatch.setattr(repository, "alterar", stub_alterar)
+    output = alterar.execute(tipo_salario, ID_USUARIO)
+    assert isinstance(output, str)
+    assert output == "Tipo de salário não cadastrado"
