@@ -27,6 +27,7 @@ class Colaborador:
                  cnpj_pj:str = "",
                  data_ini_ferias:date | None = None,
                  data_fim_ferias:date | None = None,
+                 chave_pix:str | None = None
                 ) -> None:
         self.__id = int(id)
         self.__nome = nome.upper()
@@ -49,6 +50,7 @@ class Colaborador:
         self.__cnpj_pj = Cnpj(cnpj_pj)
         self.__data_ini_ferias = data_ini_ferias
         self.__data_fim_ferias = data_fim_ferias
+        self.__chave_pix = chave_pix
 
     @property
     def id(self):
@@ -135,6 +137,10 @@ class Colaborador:
     @property
     def data_fim_ferias(self):
         return self.__data_fim_ferias
+    
+    @property
+    def chave_pix(self):
+        return self.__chave_pix
 
     def validator(self) -> str | None:
         if self.__nome == "": 
@@ -149,8 +155,10 @@ class Colaborador:
             return "RG só pode ter até 18 caracteres"
         if self.__conta_pj is True and not self.__cnpj_pj.validate():
             return "CNPJ PJ inválido"
+        if self.__chave_pix is not None and len(self.__chave_pix) > 100:
+            return "Chave Pix só pode ter até 100 caracteres"
         return None
-    
+
     @staticmethod
     def fromJson(json:dict):
         try:
@@ -175,6 +183,7 @@ class Colaborador:
             _cnpj_pj = "" if json.get("cnpj_pj") is None else json["cnpj_pj"]
             _data_ini_ferias = None if json.get("data_ini_ferias") is None else date.fromisoformat(json["data_ini_ferias"])
             _data_fim_ferias = None if json.get("data_fim_ferias") is None else date.fromisoformat(json["data_fim_ferias"])
+            _chave_pix = json.get("chave_pix")
 
             colaborador = Colaborador(
                             id=_id,
@@ -198,6 +207,7 @@ class Colaborador:
                             cnpj_pj=_cnpj_pj,
                             data_ini_ferias=_data_ini_ferias,
                             data_fim_ferias=_data_fim_ferias,
+                            chave_pix=_chave_pix,
                           )
             return colaborador
         except:
@@ -226,4 +236,5 @@ class Colaborador:
             "cnpj_pj": self.cnpj_pj,
             "data_ini_ferias": None if self.data_ini_ferias is None else self.data_ini_ferias.isoformat(),
             "data_fim_ferias": None if self.data_fim_ferias is None else self.data_fim_ferias.isoformat(),
+            "chave_pix": self.chave_pix,
         }

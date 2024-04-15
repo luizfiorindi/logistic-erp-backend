@@ -70,6 +70,11 @@ def test_nao_deve_criar_um_colaborador_com_cnpj_invalido():
     colaborador = Colaborador(nome="teste de teste", cpf="774.092.710-43", conta_pj=True, cnpj_pj="01.010.011/0000-01")
     assert colaborador.validator() == "CNPJ PJ inválido"
 
+def test_nao_deve_criar_um_colaborador_com_chave_pix_maior_que_100_caracteres():
+    chave_pix = "dkfkdjfkdjfkdjfkdjfkdjfkdjfkdjfkdjfkdjfkdjfkdjfkdjfkdjfkdjfkdjfkdjfkddkdsjdjsjjdhjsdjsjsjsjdjddddsjsjj"
+    colaborador = Colaborador(nome="teste de teste", cpf="774.092.710-43", chave_pix=chave_pix)
+    assert colaborador.validator() == "Chave Pix só pode ter até 100 caracteres"
+
 def test_deve_criar_um_colaborador_de_um_json():
     json = {
         "id": 1,
