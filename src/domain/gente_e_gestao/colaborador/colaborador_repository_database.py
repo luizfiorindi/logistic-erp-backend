@@ -29,9 +29,10 @@ class ColaboradorRepositoryDataBase(ColaboradorRepository):
                                                   , cCNPJ_PJ_CO
                                                   , dDAT_INI_FERIAS_CO
                                                   , dDAT_FIM_FERIAS_CO
+                                                  , cCHAVE_PIX_CO
                                                   , cCOD_US_DIG_CO
                                                   )
-                       values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"""
+                       values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"""
         params = [
             colaborador.nome,
             colaborador.cpf,
@@ -53,6 +54,7 @@ class ColaboradorRepositoryDataBase(ColaboradorRepository):
             colaborador.cnpj_pj,
             colaborador.data_ini_ferias,
             colaborador.data_fim_ferias,
+            colaborador.chave_pix,
             id_usuario
         ]
         output = self.__connection.execute(statement, params)
@@ -80,6 +82,7 @@ class ColaboradorRepositoryDataBase(ColaboradorRepository):
                             , cCNPJ_PJ_CO = ?
                             , dDAT_INI_FERIAS_CO = ?
                             , dDAT_FIM_FERIAS_CO = ?
+                            , cCHAVE_PIX_CO = ?
                             , dDAT_ALT_CO = ?
                             , cCOD_US_ALT_CO = ?
                          where iCODIGO_CO = ?"""
@@ -105,6 +108,7 @@ class ColaboradorRepositoryDataBase(ColaboradorRepository):
             colaborador.cnpj_pj,
             colaborador.data_ini_ferias,
             colaborador.data_fim_ferias,
+            colaborador.chave_pix,
             data_altual,
             id_usuario,
             colaborador.id
@@ -141,6 +145,7 @@ class ColaboradorRepositoryDataBase(ColaboradorRepository):
                             , cCNPJ_PJ_CO
                             , dDAT_INI_FERIAS_CO
                             , dDAT_FIM_FERIAS_CO
+                            , cCHAVE_PIX_CO
                          from TB_COLABORADOR
                         where iCODIGO_CO = ?"""
         params = [id]
@@ -169,7 +174,8 @@ class ColaboradorRepositoryDataBase(ColaboradorRepository):
                 conta_pj= True if row.cCONTA_PJ_CO == "1" else False,
                 cnpj_pj=row.cCNPJ_PJ_CO,
                 data_ini_ferias=None if row.dDAT_INI_FERIAS_CO is None else row.dDAT_INI_FERIAS_CO.date(),
-                data_fim_ferias=None if row.dDAT_FIM_FERIAS_CO is None else row.dDAT_FIM_FERIAS_CO.date()
+                data_fim_ferias=None if row.dDAT_FIM_FERIAS_CO is None else row.dDAT_FIM_FERIAS_CO.date(),
+                chave_pix=row.cCHAVE_PIX_CO,
         )
         return colaborador
     
@@ -195,6 +201,7 @@ class ColaboradorRepositoryDataBase(ColaboradorRepository):
                             , cCNPJ_PJ_CO
                             , dDAT_INI_FERIAS_CO
                             , dDAT_FIM_FERIAS_CO
+                            , cCHAVE_PIX_CO
                          from TB_COLABORADOR
                         where 1=1"""
         params:list = []
@@ -202,8 +209,8 @@ class ColaboradorRepositoryDataBase(ColaboradorRepository):
             statement += " and cCPF_CO = ?"
             params.append(cpf)
         if nome is not None:
-            statement += " and cNOME_CO = ?"
-            params.append(nome)
+            statement += " and cNOME_CO LIKE ?"
+            params.append(f"%{nome}%")
         if id_status is not None:
             statement += " and iCOD_SC_CO = ?"
             params.append(id_status)
@@ -213,7 +220,7 @@ class ColaboradorRepositoryDataBase(ColaboradorRepository):
             return None
         colaboradores:list[Colaborador] = []
         for row in rows:
-            colaborador = Colaborador(
+            colaborador = Colaborador(  
                 id=row.iCODIGO_CO,
                 nome=row.cNOME_CO,
                 cpf=row.cCPF_CO,
@@ -234,7 +241,8 @@ class ColaboradorRepositoryDataBase(ColaboradorRepository):
                 conta_pj= True if row.cCONTA_PJ_CO == "1" else False,
                 cnpj_pj=row.cCNPJ_PJ_CO,
                 data_ini_ferias=None if row.dDAT_INI_FERIAS_CO is None else row.dDAT_INI_FERIAS_CO.date(),
-                data_fim_ferias=None if row.dDAT_FIM_FERIAS_CO is None else row.dDAT_FIM_FERIAS_CO.date()
+                data_fim_ferias=None if row.dDAT_FIM_FERIAS_CO is None else row.dDAT_FIM_FERIAS_CO.date(),
+                chave_pix=row.cCHAVE_PIX_CO,
             )
             colaboradores.append(colaborador)
         return colaboradores

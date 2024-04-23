@@ -31,6 +31,7 @@ def colaborador_default() -> Colaborador:
                        adiantamento=True,
                        conta_pj=True,
                        cnpj_pj="24570694000160",
+                       chave_pix='teste@teste.com',
                       )
 
 
