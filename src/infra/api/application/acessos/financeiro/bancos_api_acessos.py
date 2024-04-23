@@ -26,7 +26,8 @@ class BancoAPIAcessos:
         if usuario_acessos is None:
             return False
         menu_financeiro = usuario_acessos.get("cMENU_FINANCEIRO_PA")
-        if not menu_financeiro == "1":
+        menu_gente_gestao = usuario_acessos.get("cMENU_RH_PA")
+        if not menu_financeiro == "1" and not menu_gente_gestao == "1":
             return False
         return True
     
@@ -35,6 +36,7 @@ class BancoAPIAcessos:
         if usuario_acessos is None:
             return False
         menu_financeiro = usuario_acessos.get("cMENU_FINANCEIRO_PA")
-        if not menu_financeiro == "1":
+        menu_gente_gestao = usuario_acessos.get("cMENU_RH_PA")
+        if not menu_financeiro == "1" and not menu_gente_gestao == "1":
             return False
         return True
