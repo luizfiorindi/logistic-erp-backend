@@ -23,7 +23,8 @@ class ColaboradorAPIAcessos:
         if usuario_acessos is None:
             return False
         menu_gente_e_gestao = usuario_acessos.get("cMENU_RH_PA")
-        if not menu_gente_e_gestao == "1":
+        menu_financeiro = usuario_acessos.get("cMENU_FINANCEIRO_PA")
+        if not menu_gente_e_gestao == "1" and not menu_financeiro == "1":
             return False
         return True 
     
@@ -35,6 +36,7 @@ class ColaboradorAPIAcessos:
         if usuario_acessos is None:
             return False
         menu_gente_e_gestao = usuario_acessos.get("cMENU_RH_PA")
-        if not menu_gente_e_gestao == "1":
+        menu_financeiro = usuario_acessos.get("cMENU_FINANCEIRO_PA")
+        if not menu_gente_e_gestao == "1" and not menu_financeiro == "1":
             return False
         return True
