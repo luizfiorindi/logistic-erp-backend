@@ -17,12 +17,12 @@ class PyodbcConnection(Connection):
         super().__init__()
 
     def query(self, statement: str, params: list):
-        with pyodbc.connect(self.str_conn, timeout=2, autocommit=True) as conn:
+        with pyodbc.connect(self.str_conn, timeout=0, autocommit=True) as conn:
             cursor = conn.cursor()
             return cursor.execute(statement, params).fetchall()
        
     def execute(self, statement: str, params: list) -> bool:
-        conn = pyodbc.connect(self.str_conn, timeout=2)
+        conn = pyodbc.connect(self.str_conn, timeout=0)
         try:
             cursor = conn.cursor()
             cursor.execute(statement, params)
