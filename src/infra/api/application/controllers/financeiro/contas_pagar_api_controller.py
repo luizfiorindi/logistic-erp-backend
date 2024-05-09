@@ -64,6 +64,8 @@ class ContasPagarAPIController:
         _documento = "" if data.get("documento") is None else data["documento"]
         _data_ini_vencimento = data.get("data_ini_vencimento")
         _data_fim_vencimento = data.get("data_fim_vencimento")
+        _id_cliente = -1 if data.get("id_cliente") is None else data["id_cliente"]
+        _id_colaborador = -1 if data.get("id_colaborador") is None else data["id_colaborador"]
         if _data_ini_vencimento is None or _data_fim_vencimento is None:
             return {"msg": "Parâmetros incorretos"}, 415
         try:
@@ -72,7 +74,9 @@ class ContasPagarAPIController:
                 "data_fim_vencimento": datetime.fromisoformat(_data_fim_vencimento),
                 "centro_custo": _centro_custo,
                 "plano_contas": _plano_contas,
-                "documento": _documento
+                "documento": _documento,
+                "id_cliente": _id_cliente,
+                "id_colaborador": _id_colaborador,
             })
         except:
             return {"msg": "Parâmetros incorretos"}, 415

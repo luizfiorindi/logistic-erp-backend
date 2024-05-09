@@ -94,7 +94,9 @@ class TestLancar:
             "data_fim_vencimento": datetime(2024, 5, 10),
             "centro_custo": contas_pagar.id_centro_custo,
             "plano_contas": contas_pagar.id_plano_contas,
-            "documento": contas_pagar.documento
+            "documento": contas_pagar.documento,
+            "id_cliente": -1,
+            "id_colaborador": -1,
         })
         output2 = repository.consultar_varios(filtros)
         if output2 is None:
@@ -126,7 +128,9 @@ class TestConsultarVarios:
             "data_fim_vencimento": datetime(2024, 5, 10),
             "documento": contas_pagar.documento,
             "centro_custo": contas_pagar.id_centro_custo,
-            "plano_contas": contas_pagar.id_plano_contas
+            "plano_contas": contas_pagar.id_plano_contas,
+            "id_cliente": -1,
+            "id_colaborador": -1,
         })
         output = repository.consultar_varios(filtros)
         assert output is not None
@@ -165,7 +169,9 @@ class TestConsultarVarios:
             "data_fim_vencimento": datetime(2024, 5, 10),
             "documento": "DOC-INVALIDO",
             "centro_custo": -1,
-            "plano_contas": -1
+            "plano_contas": -1,
+            "id_cliente": -1,
+            "id_colaborador": -1,
         })
         output = repository.consultar_varios(filtros)
         assert output is None
@@ -187,7 +193,9 @@ class TestExcluir:
             "data_fim_vencimento": datetime(2024, 5, 10),
             "documento": contas_pagar.documento,
             "centro_custo": contas_pagar.id_centro_custo,
-            "plano_contas": contas_pagar.id_plano_contas
+            "plano_contas": contas_pagar.id_plano_contas,
+            "id_cliente": -1,
+            "id_colaborador": -1,
         })
         output = repository.consultar_varios(filtros)
         if output is None:
@@ -214,7 +222,9 @@ class TestAlterar:
             "data_fim_vencimento": datetime(2024, 5, 10),
             "documento": contas_pagar.documento,
             "centro_custo": contas_pagar.id_centro_custo,
-            "plano_contas": contas_pagar.id_plano_contas
+            "plano_contas": contas_pagar.id_plano_contas,
+            "id_cliente": -1,
+            "id_colaborador": -1,
         })
         output = repository.consultar_varios(filtros)
         if output is None:
@@ -232,7 +242,9 @@ class TestAlterar:
             "data_fim_vencimento": datetime(2024, 5, 12),
             "documento": conta_alterada.documento,
             "centro_custo": conta_alterada.id_centro_custo,
-            "plano_contas": conta_alterada.id_plano_contas
+            "plano_contas": conta_alterada.id_plano_contas,
+            "id_cliente": -1,
+            "id_colaborador": -1,
         })
         output2 = repository.alterar(conta_alterada, ID_USUARIO)
         output3 = repository.consultar_varios(filtros2)
@@ -263,7 +275,9 @@ class TestConsultar:
             "data_fim_vencimento": datetime(2024, 5, 10),
             "documento": contas_pagar.documento,
             "centro_custo": contas_pagar.id_centro_custo,
-            "plano_contas": contas_pagar.id_plano_contas
+            "plano_contas": contas_pagar.id_plano_contas,
+            "id_cliente": -1,
+            "id_colaborador": -1,
         })
         output = repository.consultar_varios(filtros)
         if output is None:
@@ -319,7 +333,9 @@ class TestAprovar:
             "data_fim_vencimento": datetime(2024, 5, 10),
             "documento": contas_pagar.documento,
             "centro_custo": contas_pagar.id_centro_custo,
-            "plano_contas": contas_pagar.id_plano_contas
+            "plano_contas": contas_pagar.id_plano_contas,
+            "id_cliente": -1,
+            "id_colaborador": -1,
         })
         output = repository.consultar_varios(filtros)
         if output is None:
@@ -349,7 +365,9 @@ class TestAprovar:
             "data_fim_vencimento": datetime(2024, 5, 10),
             "documento": contas_pagar.documento,
             "centro_custo": contas_pagar.id_centro_custo,
-            "plano_contas": contas_pagar.id_plano_contas
+            "plano_contas": contas_pagar.id_plano_contas,
+            "id_cliente": -1,
+            "id_colaborador": -1,
         })
         output = repository.consultar_varios(filtros)
         if output is None:
@@ -380,7 +398,9 @@ class TestBaixar:
             "data_fim_vencimento": datetime(2024, 5, 10),
             "documento": contas_pagar.documento,
             "centro_custo": contas_pagar.id_centro_custo,
-            "plano_contas": contas_pagar.id_plano_contas
+            "plano_contas": contas_pagar.id_plano_contas,
+            "id_cliente": -1,
+            "id_colaborador": -1,
         })
         output = repository.consultar_varios(filtros)
         if output is None:
@@ -421,7 +441,9 @@ class TestAlterarStatus:
             "data_fim_vencimento": datetime(2024, 5, 10),
             "documento": contas_pagar.documento,
             "centro_custo": contas_pagar.id_centro_custo,
-            "plano_contas": contas_pagar.id_plano_contas
+            "plano_contas": contas_pagar.id_plano_contas,
+            "id_cliente": -1,
+            "id_colaborador": -1,
         })
         output = repository.consultar_varios(filtros)
         if output is None:
@@ -452,7 +474,9 @@ class TestCancelarBaixa:
             "data_fim_vencimento": datetime(2024, 5, 10),
             "documento": contas_pagar.documento,
             "centro_custo": contas_pagar.id_centro_custo,
-            "plano_contas": contas_pagar.id_plano_contas
+            "plano_contas": contas_pagar.id_plano_contas,
+            "id_cliente": -1,
+            "id_colaborador": -1,
         })
         output = repository.consultar_varios(filtros)
         if output is None:

@@ -16,7 +16,9 @@ filtros = FiltrosContasPagar({
     "data_ini_vencimento":datetime(2024, 4, 1),
     "data_fim_vencimento":datetime(2024, 5, 30),
     "centro_custo":1,
-    "plano_contas":1
+    "plano_contas":1,
+    "id_cliente": -1,
+    "id_colaborador": -1
 })
 
 def test_deve_consultar_varias_contas_pagar(repository, monkeypatch):

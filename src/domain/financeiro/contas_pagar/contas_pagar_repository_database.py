@@ -252,6 +252,12 @@ class ContasPagarRepositoryDataBase(ContasPagarRepository):
         if filtros["plano_contas"] > 0:
             statement += " and iCOD_PC_CP = ?"
             params.append(filtros["plano_contas"])
+        if filtros["id_cliente"] > 0:
+            statement += " and nCOD_CL_CP = ?"
+            params.append(filtros["id_cliente"])
+        if filtros["id_colaborador"] > 0:
+            statement += " and iCOD_CO_CP = ?"
+            params.append(filtros["id_colaborador"])
         rows = self.__connection.query(statement, params)
         if not rows:
             return None

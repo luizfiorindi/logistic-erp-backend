@@ -12,6 +12,8 @@ FiltrosContasPagar = TypedDict(
         "documento":str,
         "centro_custo":int,
         "plano_contas":int,
+        "id_cliente":int,
+        "id_colaborador":int,
     }
 )
 

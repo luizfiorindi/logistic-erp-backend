@@ -126,7 +126,9 @@ def excluir(doc:str):
         "plano_contas": -1,
         "documento": doc,
         "data_ini_vencimento": datetime(2024, 5, 1),
-        "data_fim_vencimento": datetime(2024, 5, 30)
+        "data_fim_vencimento": datetime(2024, 5, 30),
+        "id_cliente": -1,
+        "id_colaborador": -1,
     })
     output = repository.consultar_varios(filtros)
     if output is None:
