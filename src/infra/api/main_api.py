@@ -1,5 +1,6 @@
 from src.domain.assets.environ_variables import EnvironVariables
 from src.domain.assets.log_config import LOGConfig
+from src.infra.api.modules.assets_module import AssetsModule
 from src.infra.api.modules.auth_module import AuthModule
 from src.infra.api.modules.core_module import CoreModule
 from src.infra.api.modules.financeiro_module import FinanceiroModule
@@ -18,6 +19,7 @@ AuthModule(core_module)
 UsuariosModule(core_module)
 FinanceiroModule(core_module)
 GenteEGestaoModule(core_module)
+AssetsModule(core_module)
 
 
 if __name__ == "__main__":
