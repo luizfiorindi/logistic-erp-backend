@@ -161,6 +161,13 @@ class TestConsultarVarios:
         assert output[0].valor_pagamento == contas_pagar.valor_pagamento
         assert output[0].usuario_aprovado == contas_pagar.usuario_aprovado
         assert output[0].usuario_baixa == contas_pagar.usuario_baixa
+        assert output[0].desc_centro_custo == "teste-contas-pagar"
+        assert output[0].desc_plano_contas == "TESTE-CONTAS_PAGAR"
+        assert output[0].desc_cliente is None
+        assert output[0].desc_colaborador is None
+        assert output[0].desc_conta_bancaria is None
+        assert output[0].desc_status is None
+        assert output[0].desc_filial is None
     
     def test_nao_deve_consultar_varios_contas_pagar_nao_cadastrado(self, connection):
         repository = ContasPagarRepositoryDataBase(connection)
@@ -310,6 +317,13 @@ class TestConsultar:
         assert output2.valor_pagamento == contas_pagar.valor_pagamento
         assert output2.usuario_aprovado == contas_pagar.usuario_aprovado
         assert output2.usuario_baixa == contas_pagar.usuario_baixa
+        assert output2.desc_centro_custo == "teste-contas-pagar"
+        assert output2.desc_plano_contas == "TESTE-CONTAS_PAGAR"
+        assert output2.desc_cliente is None
+        assert output2.desc_colaborador is None
+        assert output2.desc_conta_bancaria is None
+        assert output2.desc_status is None
+        assert output2.desc_filial is None
 
     def test_nao_deve_consultar_uma_contas_pagar_nao_cadastrada(self, connection):
         repository = ContasPagarRepositoryDataBase(connection)

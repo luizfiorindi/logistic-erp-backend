@@ -149,15 +149,20 @@ class ContasPagarRepositoryDataBase(ContasPagarRepository):
         statement = """select iCODIGO_CP
                             , cDESC_CP
                             , nCOD_CL_CP
+                            , CLIENTES.RAZ_SOC_CL as CLIENTE
                             , iCOD_CO_CP
+                            , TB_COLABORADOR.cNOME_CO as COLABORADOR
                             , nVALOR_CP
                             , dDAT_VENCTO_CP
                             , cDADOS_PAGTO_CP
                             , cOBS_CP
                             , cDOCUMENTO_CP
                             , iCOD_SCP_CP
+                            , TB_STATUS_CONTAS_PAGAR.cDESC_SCP as STATUS_CONTA
                             , iCOD_CC_CP
+                            , TB_CENTRO_CUSTO.cDESC_CC as CENTRO_CUSTO
                             , iCOD_PC_CP
+                            , TB_PLANO_CONTAS.cDESC_PC as PLANO_CONTAS
                             , dDAT_CADASTRO_CP
                             , cCOD_US_CADASTRO_CP
                             , cAPROVADO_CP
@@ -166,13 +171,22 @@ class ContasPagarRepositoryDataBase(ContasPagarRepository):
                             , dDAT_PAGTO_CP
                             , nVALOR_PAGTO_CP
                             , iCOD_CB_CP
+                            , TB_CONTA_BANCARIA.cDESC_CB as CONTA_BANCARIA
                             , cCOD_US_BAIXA_CP
                             , cPARCELA_CP
                             , cDESC_DOC_CP
                             , iCOD_GN_CP
                             , nCOD_FILIAL_CP
+                            , FILIAL.NOME_PONTO_CL as NOME_FILIAL
                             , nCOD_FATC_CP
                          from TB_CONTAS_PAGAR
+                        inner join TB_CENTRO_CUSTO on TB_CENTRO_CUSTO.iCODIGO_CC = TB_CONTAS_PAGAR.iCOD_CC_CP
+                        inner join TB_PLANO_CONTAS on TB_PLANO_CONTAS.iCODIGO_PC = TB_CONTAS_PAGAR.iCOD_PC_CP
+                         left join CLIENTES on CLIENTES.CODIGO_CL = TB_CONTAS_PAGAR.nCOD_CL_CP
+                         left join TB_COLABORADOR on TB_COLABORADOR.iCODIGO_CO = TB_CONTAS_PAGAR.iCOD_CO_CP
+                         left join TB_STATUS_CONTAS_PAGAR on TB_STATUS_CONTAS_PAGAR.iCODIGO_SCP = TB_CONTAS_PAGAR.iCOD_SCP_CP
+                         left join TB_CONTA_BANCARIA on TB_CONTA_BANCARIA.iCODIGO_CB = TB_CONTAS_PAGAR.iCOD_CB_CP
+                         left join CLIENTES FILIAL on FILIAL.codigo_cl = TB_CONTAS_PAGAR.nCOD_FILIAL_CP
                         where iCODIGO_CP = ?"""
         params = [id]
         output = self.__connection.query(statement, params)
@@ -183,15 +197,20 @@ class ContasPagarRepositoryDataBase(ContasPagarRepository):
             id = row.iCODIGO_CP,
             descricao = row.cDESC_CP,
             id_cliente = row.nCOD_CL_CP,
+            desc_cliente=row.CLIENTE,
             id_colaborador = row.iCOD_CO_CP,
+            desc_colaborador=row.COLABORADOR,
             valor = row.nVALOR_CP,
             data_vencimento = row.dDAT_VENCTO_CP,
             dados_pagamento = row.cDADOS_PAGTO_CP,
             obs = row.cOBS_CP,
             documento = row.cDOCUMENTO_CP,
             id_status = row.iCOD_SCP_CP,
+            desc_status=row.STATUS_CONTA,
             id_centro_custo = row.iCOD_CC_CP,
+            desc_centro_custo=row.CENTRO_CUSTO,
             id_plano_contas = row.iCOD_PC_CP,
+            desc_plano_contas=row.PLANO_CONTAS,
             data_cadastro = row.dDAT_CADASTRO_CP,
             usuario_cadastro = row.cCOD_US_CADASTRO_CP,
             aprovado = True if row.cAPROVADO_CP == "1" else False,
@@ -200,11 +219,13 @@ class ContasPagarRepositoryDataBase(ContasPagarRepository):
             data_pagamento = row.dDAT_PAGTO_CP,
             valor_pagamento = row.nVALOR_PAGTO_CP,
             id_conta_bancaria = row.iCOD_CB_CP,
+            desc_conta_bancaria=row.CONTA_BANCARIA,
             usuario_baixa = row.cCOD_US_BAIXA_CP,
             parcela = row.cPARCELA_CP,
             descricao_parcela = row.cDESC_DOC_CP,
             id_guia_fiscal = row.iCOD_GN_CP,
             id_filial = row.nCOD_FILIAL_CP,
+            desc_filial=row.NOME_FILIAL,
             id_faturamento_coligada = row.nCOD_FATC_CP,
         )
         return contas_pagar
@@ -213,15 +234,20 @@ class ContasPagarRepositoryDataBase(ContasPagarRepository):
         statement = """select iCODIGO_CP
                             , cDESC_CP
                             , nCOD_CL_CP
+                            , CLIENTES.RAZ_SOC_CL as CLIENTE
                             , iCOD_CO_CP
+                            , TB_COLABORADOR.cNOME_CO as COLABORADOR
                             , nVALOR_CP
                             , dDAT_VENCTO_CP
                             , cDADOS_PAGTO_CP
                             , cOBS_CP
                             , cDOCUMENTO_CP
                             , iCOD_SCP_CP
+                            , TB_STATUS_CONTAS_PAGAR.cDESC_SCP as STATUS_CONTA
                             , iCOD_CC_CP
+                            , TB_CENTRO_CUSTO.cDESC_CC as CENTRO_CUSTO
                             , iCOD_PC_CP
+                            , TB_PLANO_CONTAS.cDESC_PC as PLANO_CONTAS
                             , dDAT_CADASTRO_CP
                             , cCOD_US_CADASTRO_CP
                             , cAPROVADO_CP
@@ -230,13 +256,22 @@ class ContasPagarRepositoryDataBase(ContasPagarRepository):
                             , dDAT_PAGTO_CP
                             , nVALOR_PAGTO_CP
                             , iCOD_CB_CP
+                            , TB_CONTA_BANCARIA.cDESC_CB as CONTA_BANCARIA
                             , cCOD_US_BAIXA_CP
                             , cPARCELA_CP
                             , cDESC_DOC_CP
                             , iCOD_GN_CP
                             , nCOD_FILIAL_CP
+                            , FILIAL.NOME_PONTO_CL as NOME_FILIAL
                             , nCOD_FATC_CP
                          from TB_CONTAS_PAGAR
+                        inner join TB_CENTRO_CUSTO on TB_CENTRO_CUSTO.iCODIGO_CC = TB_CONTAS_PAGAR.iCOD_CC_CP
+                        inner join TB_PLANO_CONTAS on TB_PLANO_CONTAS.iCODIGO_PC = TB_CONTAS_PAGAR.iCOD_PC_CP
+                         left join CLIENTES on CLIENTES.CODIGO_CL = TB_CONTAS_PAGAR.nCOD_CL_CP
+                         left join TB_COLABORADOR on TB_COLABORADOR.iCODIGO_CO = TB_CONTAS_PAGAR.iCOD_CO_CP
+                         left join TB_STATUS_CONTAS_PAGAR on TB_STATUS_CONTAS_PAGAR.iCODIGO_SCP = TB_CONTAS_PAGAR.iCOD_SCP_CP
+                         left join TB_CONTA_BANCARIA on TB_CONTA_BANCARIA.iCODIGO_CB = TB_CONTAS_PAGAR.iCOD_CB_CP
+                         left join CLIENTES FILIAL on FILIAL.codigo_cl = TB_CONTAS_PAGAR.nCOD_FILIAL_CP
                         where dDAT_VENCTO_CP >= ?
                           and dDAT_VENCTO_CP <= ?"""
         params:list = [
@@ -267,15 +302,20 @@ class ContasPagarRepositoryDataBase(ContasPagarRepository):
                 id = row.iCODIGO_CP,
                 descricao = row.cDESC_CP,
                 id_cliente = row.nCOD_CL_CP,
+                desc_cliente=row.CLIENTE,
                 id_colaborador = row.iCOD_CO_CP,
+                desc_colaborador=row.COLABORADOR,
                 valor = row.nVALOR_CP,
                 data_vencimento = row.dDAT_VENCTO_CP,
                 dados_pagamento = row.cDADOS_PAGTO_CP,
                 obs = row.cOBS_CP,
                 documento = row.cDOCUMENTO_CP,
                 id_status = row.iCOD_SCP_CP,
+                desc_status=row.STATUS_CONTA,
                 id_centro_custo = row.iCOD_CC_CP,
+                desc_centro_custo=row.CENTRO_CUSTO,
                 id_plano_contas = row.iCOD_PC_CP,
+                desc_plano_contas=row.PLANO_CONTAS,
                 data_cadastro = row.dDAT_CADASTRO_CP,
                 usuario_cadastro = row.cCOD_US_CADASTRO_CP,
                 aprovado = True if row.cAPROVADO_CP == "1" else False,
@@ -284,11 +324,13 @@ class ContasPagarRepositoryDataBase(ContasPagarRepository):
                 data_pagamento = row.dDAT_PAGTO_CP,
                 valor_pagamento = row.nVALOR_PAGTO_CP,
                 id_conta_bancaria = row.iCOD_CB_CP,
+                desc_conta_bancaria=row.CONTA_BANCARIA,
                 usuario_baixa = row.cCOD_US_BAIXA_CP,
                 parcela = row.cPARCELA_CP,
                 descricao_parcela = row.cDESC_DOC_CP,
                 id_guia_fiscal = row.iCOD_GN_CP,
                 id_filial = row.nCOD_FILIAL_CP,
+                desc_filial=row.NOME_FILIAL,
                 id_faturamento_coligada = row.nCOD_FATC_CP,
             )
             contas_pagar_list.append(cp)
