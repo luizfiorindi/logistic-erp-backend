@@ -1,0 +1,69 @@
+from src.infra.api.application.controllers.cep_api_controller import CepAPIController
+from src.infra.api.application.middlewares.auth_middleware import AuthMiddleware
+from src.infra.api.http.http_server import HttpServer
+
+
+class RoutesCepAPIController:
+    def __init__(
+            self,
+            httpserver: HttpServer,
+            auth_middleware: AuthMiddleware,
+            cep_api_controller: CepAPIController,
+
+    ) -> None:
+        self.http_server = httpserver
+        self.auth_middleware = auth_middleware
+        self.cep_api_controller = cep_api_controller
+        self.salvar()
+        self.excluir()
+        self.consultar()
+        self.alterar()
+        self.consultar_cep()
+
+    def salvar(self) -> None:
+#        callback = self.auth_middleware.valida_acesso
+        self.http_server.on(
+            "POST",
+            "/usuarios/salvar",
+            lambda http_request: callback(http_request=http_request, callback=self.usuarios_api_controller.salvar)
+        )
+
+    def excluir(self) -> None:
+        callback = self.auth_middleware.valida_acesso
+        self.http_server.on(
+             "POST",
+             "/usuarios/excluir",
+             lambda http_request: callback(http_request=http_request, callback=self.usuarios_api_controller.excluir)
+        )
+
+    def consultar(self) -> None:
+        callback = self.auth_middleware.valida_acesso
+        self.http_server.on(
+            "POST",
+            "/usuarios/consultar",
+            lambda http_request: callback(http_request=http_request, callback=self.usuarios_api_controller.consultar)
+        )
+
+    def alterar(self) -> None:
+        callback = self.auth_middleware.valida_acesso
+        self.http_server.on(
+            "POST",
+            "/usuarios/alterar",
+            lambda http_request: callback(http_request=http_request, callback=self.usuarios_api_controller.alterar)
+        )
+
+    def alterar_senha(self) -> None:
+        callback = self.auth_middleware.valida_acesso
+        self.http_server.on(
+            "POST",
+            "/usuarios/alterar_senha",
+            lambda http_request: callback(http_request=http_request, callback=self.usuarios_api_controller.altera_senha)
+        )
+
+    def consultar_usuarios(self) -> None:
+        callback = self.auth_middleware.valida_acesso
+        self.http_server.on(
+            "POST",
+            "/usuarios/consultar_varios",
+            lambda http_request: callback(http_request=http_request, callback=self.usuarios_api_controller.consultar_usuarios)
+        )
