@@ -31,7 +31,7 @@ class BancoRepositoryDataBase(BancoRepository):
         params = [nome, ativo, id]
         retorno = self.__connection.execute(statement, params)
         return retorno
-    
+
     def consultar(self, id: int) -> Banco | None:
         statement = """select iCODIGO_BC
                             , cNOME_BC

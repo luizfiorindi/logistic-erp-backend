@@ -22,7 +22,7 @@ class PerfilUsuarioDTODataBase(PerfilUsuarioDTO):
         perfil_usuario: list[dict] = []
         if not rows:
             return None
-        for row in rows:
+        for row in rows:  # type: ignore
             perfil_usuario.append({
                 "id_usuario": row.cCOD_US_PU,
                 "id_perfil": row.iCOD_PA_PU
